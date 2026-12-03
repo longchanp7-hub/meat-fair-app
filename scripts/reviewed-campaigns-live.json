@@ -429,8 +429,10 @@
         "allYouCanEat": false,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": null
-      }
+        "imageUrl": "https://www.jukusei-ichiban.jp/jp/img/fair/winter_fair_202611_nib.jpg"
+      },
+      "requiresListing": true,
+      "liveListingImageUrl": "https://www.jukusei-ichiban.jp/jp/img/fair/winter_fair_202611_nib.jpg"
     },
     {
       "brandId": "washoku-sato",

@@ -57,7 +57,8 @@ export function extractPage(brand,html,url,anchor=''){
   let publishedDate=(time||meta(doc,'article:published_time')).slice(0,10)|| (m?iso(+m[1],+m[2],+m[3]):null);
   if(publishedDate&&!validDate(publishedDate))publishedDate=null;
   const actualImages=all(doc,'img,source').map(n=>httpUrl(n.attrs['data-src']||n.attrs.src||n.attrs.srcset?.split(/[ ,]/)[0],url)).filter(Boolean);
-  return {title,bodyText,scopedHtml,doc,scope,publishedDate,actualImages,hash:crypto.createHash('sha256').update(bodyText+'\n'+all(body,'img,source').map(n=>n.attrs['data-src']||n.attrs.src||n.attrs.srcset||'').join('\n')).digest('hex')};
+  const scopedImages=all(body,'img,source').map(n=>httpUrl(n.attrs['data-src']||n.attrs.src||n.attrs.srcset?.split(/[ ,]/)[0],url)).filter(Boolean);
+  return {title,bodyText,scopedHtml,doc,scope,publishedDate,actualImages,scopedImages,hash:crypto.createHash('sha256').update(bodyText+'\n'+all(body,'img,source').map(n=>n.attrs['data-src']||n.attrs.src||n.attrs.srcset||'').join('\n')).digest('hex')};
 }
 export function validDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&!Number.isNaN(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;}
 export function iso(y,m,d){const v=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return validDate(v)?v:null;}
