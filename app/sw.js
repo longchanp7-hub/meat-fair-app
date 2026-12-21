@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261006-csp1';
+const CACHE='meat-fair-shell-v20261222-compare1';
 
 const SHELL=[
   './',
@@ -7,6 +7,11 @@ const SHELL=[
   './app.js',
   './install.js',
   './styles.css',
+  './compare.css',
+  './compare.mjs',
+  './app.js?v=20261222-compare1',
+  './compare.css?v=20261222-compare1',
+  './compare.mjs?v=20261222-compare1',
   './details.css',
   './catalog.css',
   './layout-wide.css',

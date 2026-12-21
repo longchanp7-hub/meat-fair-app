@@ -1,3 +1,4 @@
+import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-compare1';
 import {selectPromotions,selectFairRows} from './brand-details.mjs?v=20260915-sakai1';
 import {renderGallery,enhanceGalleries} from './gallery.mjs?v=20260915-sakai1';
 import {renderCatalog} from './catalog.mjs?v=20260915-cleanup1';
@@ -24,16 +25,26 @@ function fmtDate(c){
  if(c.startDateText)return c.startDateText;
  return c.endDateText||'開催中の掲載を確認／開始日・終了日は未確認';
 }
-function hasFeaturedFair(brandId){
- return fairsData.campaigns.some(c=>c.brandId===brandId&&c.priority==='P1'&&c.campaignType!=='discount'&&status(c)==='active');
-}
 function renderBrands(){
  const g=document.querySelector('#brand-grid');
  const brands=[...brandsData.brands].filter(b=>visibleBrand(b.id)).sort((a,b)=>a.order-b.order);
- g.innerHTML=brands.map(b=>`<button class="brand ${brandFilter===b.id?'selected':''}" data-brand="${esc(b.id)}" aria-pressed="${brandFilter===b.id}"><b>${esc(b.name)}</b>${hasFeaturedFair(b.id)?'<span class="featured-mark">注目フェア</span>':''}</button>`).join('');
- document.querySelectorAll('.brand').forEach(el=>el.onclick=()=>{
-  brandFilter=brandFilter===el.dataset.brand?null:el.dataset.brand;renderBrands();renderList();document.querySelector('#list-title')?.scrollIntoView({behavior:'smooth',block:'start'});
- });
+ document.querySelector('#compare-title').textContent=`${brands.length}社をパッと比較`;
+ const now=new Date();
+ g.innerHTML=brands.map(b=>{
+  const rows=sortCampaigns(fairsData.campaigns.filter(c=>c.brandId===b.id&&important(c)&&matchesTab(c)));
+  const card=compareCardData(b.id,rows,{fairs:fairsData,media:mediaData,catalog:catalogData,health:health(b.id),tab,now});
+  return renderCompareCard(b,card,{selected:brandFilter===b.id,period:card.id?fmtDate(rows.find(c=>c.id===card.id)):''});
+ }).join('');
+ for(const img of g.querySelectorAll('img')){
+  const failed=()=>{img.remove();};
+  img.addEventListener('error',failed,{once:true});
+  if(img.complete&&!img.naturalWidth&&img.currentSrc)failed();
+ }
+ for(const el of g.querySelectorAll('[data-brand]'))el.onclick=()=>{
+  const id=el.dataset.brand;brandFilter=brandFilter===id?null:id;renderBrands();renderList();
+  const detail=brandFilter&&document.getElementById(`brand-${id}`);
+  (detail||document.querySelector('#list-title'))?.scrollIntoView({behavior:'smooth',block:'start'});
+ };
  document.querySelector('#clear-filter').hidden=!brandFilter;
 }
 function storeState(c,s){
@@ -88,7 +99,7 @@ try{
  mediaData=consistentMedia(mediaData,fairsData);
  if(!Array.isArray(brandsData.brands)||!Array.isArray(fairsData.campaigns))throw Error('データの形式が不正です');
  document.querySelectorAll('#status-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
- document.querySelectorAll('#status-tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('#status-tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});renderList();});
+ document.querySelectorAll('#status-tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('#status-tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});renderBrands();renderList();});
  document.querySelector('#clear-filter').onclick=()=>{brandFilter=null;renderBrands();renderList();};
  renderHeader();renderBrands();renderList();document.body.dataset.ready='true';startAutomaticRefresh();
 }catch(e){document.querySelector('#campaign-list').textContent='データを読み込めませんでした。通信状況を確認して再読み込みしてください。';document.body.dataset.ready='error';console.error(e);}

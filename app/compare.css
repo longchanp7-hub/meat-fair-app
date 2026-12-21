@@ -1,0 +1,25 @@
+#brand-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.compare-hint{color:#fff;font-size:.78rem;font-weight:700;margin:-3px 2px 9px;text-shadow:0 1px 1px #5f1018}
+#brand-grid .compare-card{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;text-align:left;gap:9px;min-width:0;min-height:98px;padding:8px;border-width:1px;color:#262222;background:#fff;border-radius:13px}
+#brand-grid .compare-card.selected{border-color:#29221f;box-shadow:inset 0 0 0 2px #29221f;background:#fff4eb}
+.compare-card:focus-visible{outline:3px solid #222;outline-offset:2px}
+.compare-photo{width:74px;height:80px;position:relative;display:grid;place-items:center;border-radius:10px;background:#f4eee8;overflow:hidden}
+.compare-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f4eee8}
+.compare-photo-empty{color:#6d645e;font-size:.65rem}
+.compare-copy,.compare-top,.compare-title,.compare-pickup,.compare-meta{min-width:0;overflow-wrap:anywhere}
+.compare-copy{display:grid;gap:4px;line-height:1.25}
+.compare-top{display:flex;align-items:flex-start;flex-wrap:wrap;gap:3px 6px}
+#brand-grid .compare-top b{font-size:.86rem;font-weight:850}
+.compare-badge{font-size:.62rem;border-radius:20px;padding:2px 5px;background:#f2e7e2;color:#783025;white-space:nowrap}
+.compare-badge.ending{background:#f9dfd3;color:#7e2418}
+.compare-card .featured-mark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.compare-title,.compare-pickup{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.compare-title{font-size:.84rem;font-weight:800}
+.compare-pickup{font-size:.74rem;color:#4f3931}
+.compare-pickup small{font-size:.64rem;color:#873329}
+.compare-price{font-size:.73rem;color:#902d21}
+.compare-meta,.compare-card[data-compare-kind=empty] .compare-title{font-size:.68rem;font-weight:600;color:#675d58}
+#campaign-list [data-brand-card]{scroll-margin-top:65px}
+@media(min-width:580px){#brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:880px){#brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1190px){#brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
