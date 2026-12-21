@@ -216,7 +216,7 @@
         "対象5品はグランコース・かにコース限定。",
         "税込4,708円は大人平日グランコースの参考料金。曜日・店舗・コースで異なります。"
       ],
-      "imageUrl": null,
+      "imageUrl": "https://www.good-promise.co.jp/roan-lp/images/ebi-shabu.jpg",
       "firstSeenAt": "2026-11-25T00:46:31.414Z",
       "fetchedAt": "2026-12-21T21:46:02.995Z",
       "lastVerifiedAt": "2026-12-21T21:46:02.995Z",
@@ -704,10 +704,10 @@
       "startDate": "2026-11-10",
       "endDate": null,
       "startDateText": null,
-      "endDateText": null,
+      "endDateText": "2027年1月中旬まで（なくなり次第終了）",
       "publishedDate": "2026-11-10",
       "price": null,
-      "priceText": null,
+      "priceText": "海老・かにしゃぶセット8本 税込2,200円",
       "allYouCanEat": false,
       "targetCourses": [],
       "targetStores": [],
@@ -720,9 +720,9 @@
       "weekdayCondition": null,
       "conditions": [
         "11月10日販売開始",
-        "販売終了日は公式で確認"
+        "食べ放題には含まれません"
       ],
-      "imageUrl": null,
+      "imageUrl": "https://www.shabu-yuzuan.jp/wp-content/uploads/2026/11/kanishab01-2-2.jpg",
       "firstSeenAt": "2026-11-25T00:40:22.977Z",
       "fetchedAt": "2026-12-17T22:48:03.715Z",
       "lastVerifiedAt": "2026-12-17T22:48:03.715Z",

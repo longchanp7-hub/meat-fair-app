@@ -1,1 +1,11 @@
 .info-section{margin-top:18px;padding-top:14px;border-top:1px solid #e7e0d9}.info-section h4{margin:0 0 9px;font-size:.87rem}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.info-tile{display:flex;min-width:0;flex-direction:column;gap:4px;padding:10px;border:1px solid #ded6ce;border-radius:10px;background:#fbf8f5;color:#222;text-decoration:none;box-shadow:0 1px 3px #00000008}.info-tile small{font-size:.66rem;font-weight:800;color:#9a3327}.info-tile b{font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}.info-tile strong{font-size:.86rem;color:#9a3327}.price-unknown,.tile-conditions,.tile-source{font-size:.68rem;line-height:1.45;color:#766d65}.tile-source{margin-top:auto;color:#8c3a2b;font-weight:700}.promo-tile{background:#fff5ef;border-color:#e9c7b9}.highlight-tile{background:#f9f6ed;border-color:#ded3b9}.link-only{background:#fafafa}.restaurant-summary{min-height:1em}@media(max-width:340px){.info-grid{grid-template-columns:1fr}}@media(min-width:690px){.info-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.info-tile{padding:12px}.info-tile b{font-size:.86rem}}
+/* Same visual order for every chain; photos keep their original proportions. */
+.detail-fair-label{font-size:.86rem;font-weight:800;color:#8c3024;margin:0 16px 5px}
+#campaign-list .gallery-item,#campaign-list .catalog-photo-card{cursor:zoom-in}
+#photo-viewer{width:min(92vw,860px);max-height:calc(100dvh - 32px);padding:12px;border:0;border-radius:14px;background:#fff;color:#262222;overflow:auto}
+#photo-viewer::backdrop{background:#211713c9}
+#photo-viewer img{display:block;max-width:100%;max-height:72dvh;width:auto;height:auto;object-fit:contain;margin:9px auto}
+.photo-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.photo-viewer-head h2{margin:0;overflow-wrap:anywhere}
+.photo-viewer-head button{min-height:40px;flex:none;padding-inline:9px}
+#photo-viewer a{display:inline-block;color:#873329;font-size:.82rem;padding:7px 0}

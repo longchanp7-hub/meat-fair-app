@@ -394,8 +394,9 @@
         "title": "本ずわいがに かにしゃぶ・有頭海老しゃぶ",
         "startDate": "2026-11-10",
         "endDate": null,
+        "endDateText": "2027年1月中旬まで（なくなり次第終了）",
         "price": null,
-        "priceText": null,
+        "priceText": "海老・かにしゃぶセット8本 税込2,200円",
         "limitedIngredients": [
           "本ずわいがに",
           "有頭海老"
@@ -403,12 +404,12 @@
         "targetCourses": [],
         "conditions": [
           "11月10日販売開始",
-          "販売終了日は公式で確認"
+          "食べ放題には含まれません"
         ],
         "allYouCanEat": false,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": null
+        "imageUrl": "https://www.shabu-yuzuan.jp/wp-content/uploads/2026/11/kanishab01-2-2.jpg"
       }
     },
     {
@@ -626,7 +627,7 @@
         "allYouCanEat": true,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": null
+        "imageUrl": "https://www.good-promise.co.jp/roan-lp/images/ebi-shabu.jpg"
       },
       "reviewedAt": "2026-11-25T00:45:00.000Z",
       "contentHash": "2b5687cf5a89bfb9c3c3abccb7aac922d580892d1dd56c322606ab06523069d7",

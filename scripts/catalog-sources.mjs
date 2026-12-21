@@ -1,8 +1,8 @@
 // Stable fallback entry points observed in official pages. Discovery still
 // follows actual links; these are not constructed image URLs or price records.
 export const CATALOG_SOURCES={
-  'amiyakitei':['https://amiyakitei.jp/menu/'],
-  'amiyakitei-plus':['https://amiyakitei.jp/menu/'],
+  'amiyakitei':['https://amiyakitei.jp/toyokawa/','https://amiyakitei.jp/menu/'],
+  'amiyakitei-plus':['https://amiyakitei.jp/plus_toyohashikitayama/','https://amiyakitei.jp/menu/'],
   'jukusei-ichiban':['https://www.jukusei-ichiban.jp/jp/menu/'],
   'syabuyo':['https://www.skylark.co.jp/syabuyo/gakusei/index.html'],
   'washoku-sato':['https://www.sato-res.com/pages/sato-menu','https://www.sato-res.com/pages/sato-bar','https://www.sato-res.com/pages/sato-satoshabu','https://www.sato-res.com/pages/sato-satosuki','https://www.sato-res.com/pages/sato-satoshikiyakiniku'],

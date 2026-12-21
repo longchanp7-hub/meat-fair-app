@@ -121,8 +121,17 @@ export function profileCatalog(brand,root,url,{photos,campaign=null}={}){
     }
     case 'amiyakitei':
     case 'amiyakitei-plus': {
-      if(!/\/menu\/?$/.test(p))return out;
       const wantPlus=brand.id==='amiyakitei-plus';
+      if(p===(wantPlus?'/plus_toyohashikitayama/':'/toyokawa/')&&new URL(url).hostname==='amiyakitei.jp'){
+        const place=wantPlus?'豊橋北山店':'豊川店',subBrand=wantPlus?'あみやき亭Plus':'あみやき亭';
+        const allowed=wantPlus?/^(?:お手軽|堪能|贅沢)コース$/:/^(?:牛タン[＆&]黒毛和牛|黒毛和牛|スタンダード)\s*食べ放題コース$/;
+        for(const n of all(root,'.course-slider__item')){
+          const h=one(n,'.course-slider__title'),title=text(h);
+          if(allowed.test(title.trim())&&tax(text(n)))add(title,n,{image:photo(n),subBrand,group:subBrand+'|course',conditions:place+'の公式掲載。'});
+        }
+        return out;
+      }
+      if(!/\/menu\/?$/.test(p))return out;
       for(const scope of all(root,'.brand-content')){
         const isPlus=!!one(scope,'#course-plus');if(isPlus!==wantPlus)continue;
         const subBrand=isPlus?'あみやき亭Plus':'あみやき亭';

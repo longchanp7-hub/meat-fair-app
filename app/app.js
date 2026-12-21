@@ -1,4 +1,5 @@
-import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-compare2';
+import {enablePhotoViewer} from './photo-viewer.mjs?v=20261222-detail1';
+import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-detail1';
 import {selectPromotions,selectFairRows} from './brand-details.mjs?v=20260915-sakai1';
 import {renderGallery,enhanceGalleries} from './gallery.mjs?v=20260915-sakai1';
 import {renderCatalog} from './catalog.mjs?v=20260915-cleanup1';
@@ -78,7 +79,7 @@ function brandCard(brand,rows){
  let body='';
  if(fairRows.length)body=`<div class="section-title"><span>${TAB_LABEL[tab]}のフェア</span></div><div class="fair-list">${fairRows.map(campaignRow).join('')}</div>${h.status==='partial'?'<p class="data-note">一部の公式情報は再確認が必要です。</p>':''}`;
  else if(!sorted.length){const upcoming=countFor(brand.id,'upcoming');body=`<div class="empty-brand"><b>${h.status==='unavailable'?'公式情報の取得に制限があります':upcoming?'近日開始のフェアがあります':'この条件のフェアは未確認です'}</b><p>${h.status==='unavailable'?'「フェアなし」とは判断していません。開催状況は公式サイトで確認してください。':upcoming?'上の「近日開始」タブで確認できます。':'取得済みの情報に、この条件の開催フェアはありません。最新情報は公式サイトで確認してください。'}</p></div>`;}
- return`<article class="restaurant-card" id="brand-${esc(brand.id)}" data-brand-card="${esc(brand.id)}"><div class="restaurant-head"><div><div class="category">${esc(CAT_LABEL[brand.category]||'レストラン')}</div><h3>${esc(brand.name)}</h3><div class="restaurant-summary">${esc(TAB_LABEL[tab])}${h.status==='partial'?' ・ 一部要確認':''}</div></div><span class="brand-rank">${String(brand.order).padStart(2,'0')}</span></div>${renderGallery(sorted,brand,mediaData,tab)}<div class="restaurant-body">${body}${preview}${tab==='active'?renderCatalog(brand,catalogData,fairsData,mediaData,new Date(),offersData):''}${tab==='active'&&brand.id==='amiyakitei'?'<section class="catalog-section"><h4>通常ランチ</h4><a href="https://shop.amiyakitei.co.jp/detail/a037/" target="_blank" rel="noopener noreferrer">豊川店：土日祝ランチ（営業は店舗公式へ） ↗</a></section>':''}${promotions.length?`<section class="catalog-section promotion-section"><h4>お得なキャンペーン・特典</h4>${promotions.map(campaignRow).join('')}</section>`:''}${brandAvailability(brand.id,sorted)}<a class="brand-official" href="${esc(safeUrl(brand.homeUrl))}" target="_blank" rel="noopener noreferrer">${esc(brand.name)} 公式サイトへ <span>↗</span></a></div></article>`;
+ return`<article class="restaurant-card" id="brand-${esc(brand.id)}" data-brand-card="${esc(brand.id)}"><div class="restaurant-head"><div><div class="category">${esc(CAT_LABEL[brand.category]||'レストラン')}</div><h3>${esc(brand.name)}</h3><div class="restaurant-summary">${esc(TAB_LABEL[tab])}${h.status==='partial'?' ・ 一部要確認':''}</div></div><span class="brand-rank">${String(brand.order).padStart(2,'0')}</span></div>${(fairRows.length||promotions.length)?'<div class="detail-fair-label">フェア・キャンペーンの写真</div>':''}${renderGallery(sorted,brand,mediaData,tab)}<div class="restaurant-body">${body}${preview}${tab==='active'?renderCatalog(brand,catalogData,fairsData,mediaData,new Date(),offersData):''}${tab==='active'&&brand.id==='amiyakitei'?'<section class="catalog-section"><h4>通常ランチ</h4><a href="https://shop.amiyakitei.co.jp/detail/a037/" target="_blank" rel="noopener noreferrer">豊川店：土日祝ランチ（営業は店舗公式へ） ↗</a></section>':''}${promotions.length?`<section class="catalog-section promotion-section"><h4>お得なキャンペーン・特典</h4>${promotions.map(campaignRow).join('')}</section>`:''}${brandAvailability(brand.id,sorted)}<a class="brand-official" href="${esc(safeUrl(brand.homeUrl))}" target="_blank" rel="noopener noreferrer">${esc(brand.name)} 公式サイトへ <span>↗</span></a></div></article>`;
 }
 function renderList(){
  const suffix=brandFilter?` ・ ${brandsData.brands.find(b=>b.id===brandFilter)?.name||''}`:'';
@@ -94,6 +95,7 @@ function renderHeader(){
  document.querySelector('#data-status').textContent=`全${brands.length}チェーンを確認対象に設定 ・ 公式情報取得 ${checked}/${brands.length}チェーン`;
  document.querySelector('#updated-at').textContent=fairsData.updatedAt?'最終取得：'+new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(fairsData.updatedAt))+'（日本時間）':'';
 }
+enablePhotoViewer();
 async function getJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('データを取得できませんでした');return r.json();}
 try{
  [brandsData,fairsData,storesData,mediaData,catalogData,offersData]=await Promise.all([getJson('./data/brands.json'),getJson('./data/fairs.json'),getJson('./data/stores.json').catch(()=>({stores:[]})),getJson('./data/gallery.json').catch(()=>({assets:[]})),getJson('./data/catalog.json').catch(()=>null),getJson('./data/offers.json').catch(()=>({offers:[]}))]);
