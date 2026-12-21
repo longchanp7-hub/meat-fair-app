@@ -6,7 +6,7 @@ import {reviewSemanticallySupported} from './review-guard.mjs';
 import {validateDataset,validateCampaign} from './quality-gate.mjs';
 import {campaignId} from './fair-utils.mjs';
 import {parseHtml,text,httpUrl,all} from './html-document.mjs';
-import {extractPage,discoverLinks,allowedDetail,datesFor,selectImage,dedupCampaigns,FOOD_TITLE,NON_FOOD,ENDED} from './site-profiles.mjs';
+import {extractPage,discoverLinks,allowedDetail,allowedSourceHost,canonicalPressUrl,datesFor,selectImage,dedupCampaigns,FOOD_TITLE,NON_FOOD,ENDED} from './site-profiles.mjs';
 import {withFetchRetries} from './retry-fetch.mjs';
 
 const OUT=new URL('../app/data/fairs.json',import.meta.url);
@@ -32,8 +32,7 @@ async function fetchPage(url,brand){
     const r=await fetch(url,{headers:{'user-agent':'meat-fair-app/1.0 (+https://github.com/longchanp7-hub/meat-fair-app)','accept':'text/html,application/xhtml+xml','accept-language':'ja,en;q=0.8'},signal:AbortSignal.timeout(15000)});
     if(!r.ok)throw Error(`HTTP ${r.status}`);
     const finalUrl=httpUrl(r.url||url,url);
-    const hosts=new Set(brand.sources.map(s=>new URL(s.url).hostname));
-    if(!hosts.has(new URL(finalUrl).hostname))throw Error('unexpected_redirect_host');
+    if(!allowedSourceHost(brand,finalUrl))throw Error('unexpected_redirect_host');
     const html=await r.text();
     if(text(parseHtml(html)).length<50)throw Error('unreadable_or_script_only_page');
     return{html,finalUrl};
@@ -43,8 +42,8 @@ async function fetchPage(url,brand){
 function periodState(c){if(['ended_official','stale_unverified'].includes(c.lifecycleStatus))return c.lifecycleStatus;if(ENDED.test(c.title))return'ended_official';if(c.endDate&&c.endDate<today)return'ended_by_date';return'current';}
 function live(c){return c.lifecycleStatus==='current'&&(!c.endDate||c.endDate>=today);}
 function stillRecent(c,maxDays=45){const d=c.startDate||c.publishedDate;return d&&(now-new Date(d+'T00:00:00+09:00'))/DAY<=maxDays;}
-function knownReview(brandId,url){return catalog.reviews.find(r=>r.brandId===brandId&&r.officialUrl===url);}
-function oldAt(brandId,url){return current.campaigns.find(c=>c.brandId===brandId&&c.officialUrl===url);}
+function knownReview(brandId,url){return catalog.reviews.find(r=>r.brandId===brandId&&canonicalPressUrl(r.officialUrl)===canonicalPressUrl(url));}
+function oldAt(brandId,url){return current.campaigns.find(c=>c.brandId===brandId&&canonicalPressUrl(c.officialUrl)===canonicalPressUrl(url));}
 function noReviewFood(title){return FOOD_TITLE.test(title)&&!NON_FOOD.test(title)&&!/写真投稿|投稿キャンペーン|フォロー.?リプライ|スピードくじ/.test(title)&&!/^食べ放題コースはこちら|^選べる|^【公式】|^メニュー|^お知らせ$/.test(title);}
 
 async function processBrand(brand){
@@ -75,7 +74,7 @@ async function processBrand(brand){
   for(const r of reviews){
     if(r.fields.endDate&&r.fields.endDate<today)continue;
     if(r.requiresListing&&!listed.has(r.officialUrl))continue;
-    if(!queue.has(r.officialUrl))queue.set(r.officialUrl,{url:r.officialUrl,title:r.fields.title,sourceUrl:r.officialUrl,type:'reviewed_detail'});
+    if(!Array.from(queue.keys()).some(url=>canonicalPressUrl(url)===canonicalPressUrl(r.officialUrl)))queue.set(r.officialUrl,{url:r.officialUrl,title:r.fields.title,sourceUrl:r.officialUrl,type:'reviewed_detail'});
   }
   const entries=[...queue.values()].sort((a,b)=>Number(!!knownReview(brand.brandId,b.url))-Number(!!knownReview(brand.brandId,a.url)));
   const limited=entries.slice(0,48);
@@ -131,8 +130,8 @@ async function processBrand(brand){
   // Expired offers still disappear via the shared JST date logic, even during an outage.
   const previous=current.campaigns.filter(c=>c.brandId===brand.brandId);
   for(const old of previous){
-    const already=accepted.some(c=>c.officialUrl===old.officialUrl);
-    if(!already&&(roots.length===0||failedUrls.has(old.officialUrl))){
+    const already=accepted.some(c=>canonicalPressUrl(c.officialUrl)===canonicalPressUrl(old.officialUrl));
+    if(!already&&(roots.length===0||Array.from(failedUrls).some(url=>canonicalPressUrl(url)===canonicalPressUrl(old.officialUrl)))){
       const age=(now-new Date(old.lastVerifiedAt||old.fetchedAt||0))/DAY;
       if(age<=7)accepted.push({...old,verificationState:'last_known_good',lifecycleStatus:periodState(old)});
     }

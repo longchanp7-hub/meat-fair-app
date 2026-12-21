@@ -23,18 +23,25 @@ export const SOURCES = [
     { type:'brand_news', url:'https://www.sato-res.com/blogs/news/tagged/campaign', primary:true },
     { type:'year_index', url:'https://sato-res.com/news/2026/', primary:false },
     { type:'brand_top', url:'https://www.sato-res.com/pages/sato', primary:false },
+    { type:'seasonal_index', url:'https://www.sato-res.com/pages/sato-menu', primary:true },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001102.000122416.html', campaignTitle:'かに食べ放題', primary:false },
     { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001045.000122416.html', campaignTitle:'北海道フェア 和食御膳', primary:false },
     { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001046.000122416.html', campaignTitle:'北海道逸品食べ放題', primary:false }
   ]},
   { brandId:'amiyakitei', name:'あみやき亭', category:'yakiniku', priority:6, sources:[
     { type:'brand_top', url:'https://amiyakitei.jp/', primary:true },
     { type:'topics_index', url:'https://amiyakitei.jp/topics/', primary:false },
+    { type:'seasonal_index', url:'https://6w2js.hp.peraichi.com/', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000000404.000130952.html', campaignTitle:'和牛と馬肉の饗宴コース', primary:false },
     { type:'company_press_index', url:'https://prtimes.jp/topics/keywords/%E3%81%82%E3%81%BF%E3%82%84%E3%81%8D%E4%BA%AD', primary:false },
     { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000000402.000130952.html', campaignTitle:'17店舗限定 平日半額祭', primary:false },
     { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000000398.000130952.html', campaignTitle:'九州うまかもんフェア', primary:false }
   ]},
   { brandId:'amiyakitei-plus', name:'あみやき亭Plus', category:'yakiniku', priority:7, sources:[
     { type:'brand_top', url:'https://amiyakitei.jp/plus_toyohashikitayama/shopinfo/', primary:true },
+    { type:'seasonal_index', url:'https://6l4gz.hp.peraichi.com/', primary:false },
+    { type:'brand_top', url:'https://amiyakitei.jp/plus_toyohashikitayama/', primary:false },
+    { type:'news_index', url:'https://shop.amiyakitei.co.jp/detail/a049/', primary:false },
     { type:'topics_index', url:'https://amiyakitei.jp/topics/', primary:false },
     { type:'company_press_index', url:'https://prtimes.jp/topics/keywords/%E3%81%82%E3%81%BF%E3%82%84%E3%81%8D%E4%BA%AD', primary:false },
     { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000000386.000130952.html', campaignTitle:'あみやき亭Plus 韓国フェア', primary:false }

@@ -114,3 +114,17 @@ test('same seasonal theme in different years is not merged',()=>{
  const b={...a,officialUrl:'https://www.yakiniku-king.jp/menu_all/season/2609_koreanfair/',startDate:'2026-09-16',endDate:'2026-12-08'};
  assert.equal(dedupCampaigns([a,b]).length,2);
 });
+
+test('regular and Plus event feeds stay separate; corporate press redirects keep the same issuer restrictions',async()=>{
+ const {allowedSourceHost,canonicalPressUrl}=await import('../scripts/site-profiles.mjs');
+ const ch=id=>SOURCES.find(x=>x.brandId===id);
+ const sato=ch('washoku-sato'),release='https://prtimes.com/main/html/rd/p/000001102.000122416.html';
+ assert.ok(allowedSourceHost(sato,release));assert.ok(allowedDetail(sato,release));
+ assert.equal(allowedDetail(ch('amiyakitei'),release),false);
+ assert.equal(allowedDetail(sato,'https://prtimes.com.evil.test/main/html/rd/p/000001102.000122416.html'),false);
+ assert.equal(canonicalPressUrl(release),'https://prtimes.jp/main/html/rd/p/000001102.000122416.html');
+ assert.equal(allowedSourceHost(ch('amiyakitei-plus'),'https://6w2js.hp.peraichi.com/'),false);
+ assert.equal(allowedSourceHost(ch('amiyakitei'),'https://6l4gz.hp.peraichi.com/'),false);
+ const menu='https://www.sato-res.com/pages/sato-menu';assert.ok(sato.sources.some(x=>x.url===menu));
+ assert.ok(discoverLinks(sato,'<a href="/blogs/news/20261204-sato-kanitabehodai">期間限定 かに食べ放題</a>',menu).some(x=>x.url.endsWith('sato-kanitabehodai')));
+});

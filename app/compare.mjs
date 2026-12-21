@@ -9,7 +9,7 @@ const photo=v=>{
  catch{return '';}
 };
 const courseRank=e=>(photo(e.imageUrl)?8:0)+(/和牛|牛タン|厚切り|蟹|国産牛|贅沢|特選/.test(e.title)?4:0)+(e.price?.text?2:0);
-const noteFor=h=>h.status==='unavailable'||h.sourceOk===false?'公式情報を取得できず':['partial','needs_review'].includes(h.status)?'公式情報を確認中':'この条件のフェアなし';
+const noteFor=h=>h.status==='unavailable'||h.sourceOk===false?'公式情報を取得できず':['partial','needs_review'].includes(h.status)?'公式情報を確認中':'この条件のフェアは未確認';
 
 export function compareCardData(brandId,rows,{fairs,media,catalog,health,tab,now=new Date()}){
  const [lead,...others]=selectFairRows(rows);
@@ -47,5 +47,6 @@ export function renderCompareCard(brand,card,{selected=false,period=''}={}){
  <span class="compare-copy"><span class="compare-top"><b>${esc(brand.name)}</b>${chip(card.status,card.ending?'ending':'')}${chip(card.new?'新着':'')}${card.kind==='fair'&&card.status==='開催中'&&!card.new?'<span class="featured-mark" aria-hidden="true">注目フェア</span>':''}</span>
  <span class="compare-title" title="${esc(card.title)}">${esc(card.title)}</span>${card.pickup?`<span class="compare-pickup" title="${esc(card.pickup)}"><small>目玉</small> ${esc(card.pickup)}</span>`:''}
  ${card.price?`<strong class="compare-price">${esc(card.price)}</strong>`:''}
+ ${card.lunch?`<span class="compare-meta">${esc(card.lunch)}</span>`:''}
  ${period||card.note||card.review||card.more?`<span class="compare-meta">${esc([period||card.note,card.review,card.more?`ほか${card.more}件`:''].filter(Boolean).join(' ・ '))}</span>`:''}</span></button>`;
 }

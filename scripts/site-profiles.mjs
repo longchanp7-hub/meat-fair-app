@@ -23,13 +23,28 @@ export const PROFILE = {
 export const FOOD_TITLE=/フェア|フェス|キャンペーン|期間限定|季節|食べ放題|半額|割引|OFF|お値打ち|ナイト割|厚切り|秋しゃぶ|感謝祭|感謝デー|肉の日|肉祭|牛タン|牛たん|鴨しゃぶ|ポルチーニ|コムタン|海鮮チゲ|特選ジャンボ|ニンニク|麻辣湯|マーラータン|大海鮮/i;
 export const NON_FOOD=/アンケート|Q\d|食育|啓発|採用|求人|抽選|スピードくじ|山分け|プレゼント|フォロー|リポスト|SNS|グッズ|福袋|テイクアウト|持ち帰り|d払い|PayPay|映画|プリキュア|学生専用|学生限定|学生グループ|学生応援|学割|キッズ|改装|オープン|休業|営業時間|価格改定|ドリンク飲み放題|飲み放題のみ/i;
 export const ENDED=/【終了|※\s*終了|終了しました|終了いたしました|販売を終了|販売終了いたしました|キャンペーンは終了/;
+const pressHost=host=>host==='prtimes.jp'||host==='prtimes.com';
+export function allowedSourceHost(brand,url){
+  const host=new URL(url).hostname;
+  return brand.sources.some(s=>{
+    const sourceHost=new URL(s.url).hostname;
+    return sourceHost===host||pressHost(sourceHost)&&pressHost(host);
+  });
+}
+export function canonicalPressUrl(value){
+  const u=new URL(value);
+  if(pressHost(u.hostname)&&/^\/main\/html\/rd\/p\/\d+\.\d+\.html\/?$/.test(u.pathname)){
+    u.hostname='prtimes.jp';u.pathname=u.pathname.replace(/\/$/,'');u.search='';u.hash='';
+  }
+  return u.href;
+}
 export function allowedDetail(brand,url){
-  const u=new URL(url),hosts=new Set(brand.sources.map(s=>new URL(s.url).hostname));
-  if(!hosts.has(u.hostname)||/[.](pdf|jpg|png|webp|css|js)$/i.test(u.pathname))return false;
-  if(u.hostname==='prtimes.jp'){
-    if(['amiyakitei','amiyakitei-plus'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000130952\.html$/.test(u.pathname);
-    if(['onyasai','gyukaku'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000018604\.html$/.test(u.pathname);
-    if(brand.brandId==='washoku-sato')return /^\/main\/html\/rd\/p\/\d+\.000122416\.html$/.test(u.pathname);
+  const u=new URL(url);
+  if(!allowedSourceHost(brand,url)||/[.](pdf|jpg|png|webp|css|js)$/i.test(u.pathname))return false;
+  if(pressHost(u.hostname)){
+    if(['amiyakitei','amiyakitei-plus'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000130952\.html\/?$/.test(u.pathname);
+    if(['onyasai','gyukaku'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000018604\.html\/?$/.test(u.pathname);
+    if(brand.brandId==='washoku-sato')return /^\/main\/html\/rd\/p\/\d+\.000122416\.html\/?$/.test(u.pathname);
     return false;
   }
   return !!PROFILE[brand.brandId]?.paths.test(u.pathname);
@@ -97,7 +112,7 @@ export function selectImage(page,url,title){
   return best&&best.score>=10?httpUrl(best.url,url):null;
 }
 export function discoverLinks(brand,html,url){
-  const doc=parseHtml(html),amiyakiGroup=['amiyakitei','amiyakitei-plus'].includes(brand.brandId),externalAmiyakiIndex=amiyakiGroup&&new URL(url).hostname==='prtimes.jp';
+  const doc=parseHtml(html),amiyakiGroup=['amiyakitei','amiyakitei-plus'].includes(brand.brandId),externalAmiyakiIndex=amiyakiGroup&&pressHost(new URL(url).hostname);
   let found=links(doc,url).filter(x=>allowedDetail(brand,x.url)).filter(x=>!externalAmiyakiIndex||/あみやき亭/i.test(x.title||'')).map(x=>({url:x.url,title:x.title,sourceUrl:url}));
   if(amiyakiGroup)found=found.filter(x=>{
     const title=x.title||'';

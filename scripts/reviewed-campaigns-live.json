@@ -2,6 +2,106 @@
   "schemaVersion": 1,
   "reviews": [
     {
+      "brandId": "kalubi-taisho",
+      "officialUrl": "https://www.kalubi-taisho.com/campaign/4696/",
+      "reviewedAt": "2026-12-21T21:45:00.000Z",
+      "contentHash": "6246b70e57682ea5f7e50cb0633d89ed685766522f53ab6ae5183acd39fa8e73",
+      "semanticGuard": true,
+      "requiresListing": true,
+      "semanticTerms": [
+        "冬の熱旨フェア",
+        "石焼焼肉ごはん"
+      ],
+      "fields": {
+        "title": "冬の熱旨フェア",
+        "startDate": "2026-12-08",
+        "endDate": null,
+        "allYouCanEat": false,
+        "campaignType": "fair",
+        "priority": "P1",
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [
+          "国産牛の焼きすきやき",
+          "石焼焼肉ごはん",
+          "大判豚タン"
+        ],
+        "conditions": [
+          "高山店では実施していません",
+          "終了日未記載"
+        ],
+        "imageUrl": "https://www.kalubi-taisho.com/wp/wp-content/uploads/4b6d6cfe443bed9655ccdecf33f4c515.jpg"
+      }
+    },
+    {
+      "brandId": "washoku-sato",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001102.000122416.html",
+      "reviewedAt": "2026-12-21T21:45:00.000Z",
+      "contentHash": "3b34a56f410bbc0ad0fcb471e1c088bd8628fc4d4e5fcd8e083918504a0e3826",
+      "semanticGuard": true,
+      "semanticTerms": [
+        "かに食べ放題",
+        "ボイル本ずわいがに",
+        "9,449円",
+        "9,779円"
+      ],
+      "fields": {
+        "title": "期間限定 かに食べ放題",
+        "startDate": "2026-12-17",
+        "endDate": "2027-01-20",
+        "endDateText": "2027-01-20予定",
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "regionScope": "national",
+        "price": null,
+        "priceText": "大人：さとしゃぶ・さとすき 税込9,449円／さと式焼肉 税込9,779円",
+        "limitedIngredients": [
+          "ボイル本ずわいがに",
+          "ずわいがに棒にぎり",
+          "かに天ぷら"
+        ],
+        "conditions": [
+          "全店対象（休業・売り切れの場合あり）",
+          "120分食べ放題",
+          "1月20日までの予定"
+        ],
+        "imageUrl": "https://prcdn.freetls.fastly.net/release_image/122416/1102/122416-1102-9688e1cfa8f8cf74f0512c3d2c30d9aa-1000x710.png"
+      }
+    },
+    {
+      "brandId": "amiyakitei",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000404.000130952.html",
+      "reviewedAt": "2026-12-21T21:45:00.000Z",
+      "contentHash": "90d3632da7281628a304d1ff7d2127d783517f00a76ccd8c79040e14b942664b",
+      "semanticGuard": true,
+      "semanticTerms": [
+        "和牛と馬肉の饗宴コース",
+        "中部地区店舗",
+        "6,000円"
+      ],
+      "fields": {
+        "title": "忘新年会限定 和牛と馬肉の饗宴コース",
+        "startDate": "2026-10-31",
+        "endDate": "2027-01-17",
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "regionScope": "regional",
+        "price": 6000,
+        "priceText": "お一人様 税込6,000円",
+        "limitedIngredients": [
+          "黒毛和牛あみやき亭カルビ",
+          "馬刺し"
+        ],
+        "conditions": [
+          "あみやき亭の中部地区対象店舗（Plusとは別）",
+          "予約制・食べ飲み放題90分／席120分"
+        ],
+        "imageUrl": "https://prcdn.freetls.fastly.net/release_image/130952/404/130952-404-5cfbf2721321451b79adc3e8af875c5d-1102x735.jpg"
+      }
+    },
+    {
       "brandId": "yakiniku-king",
       "officialUrl": "https://www.yakiniku-king.jp/menu_all/season/2609_koreanfair/",
       "reviewedAt": "2026-09-17T01:19:00.000Z",
