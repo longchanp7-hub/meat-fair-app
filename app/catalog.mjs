@@ -1,7 +1,7 @@
 import {reviewedCatalogFallbacks} from './catalog-reviewed-bridge.mjs?v=20260915-sakai2';
 import {campaignStatus} from './status.mjs';
 import {selectMedia} from './gallery.mjs?v=20260915-sakai1';
-import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20260915-cleanup1';
+import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20261222-plus1';
 const TTL=48*60*60*1000;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:'';}catch{return '';}};
@@ -48,11 +48,11 @@ function priceText(e){
 }
 function textTile(e){
   const conditions=shortConditions(e),known=knownPrice(e);
-  return `<a class="catalog-card compact-card" data-catalog-id="${esc(e.id)}" data-catalog-kind="${esc(e.kind)}" data-price="${known?e.price.amount:''}" data-context="${esc(e.comparisonKey||e.sourceUrl)}" href="${esc(safe(e.officialUrl))}" target="_blank" rel="noopener noreferrer"><span class="catalog-label">${esc(labelFor(e))}</span><span class="compact-main"><b>${esc(e.title)}</b><strong class="catalog-price${known?'':' unconfirmed'}">${esc(priceText(e))}</strong></span>${conditions.length?`<small class="catalog-terms">${esc(conditions.join(' · '))}</small>`:''}${e.verificationState==='last_known_good'?'<small class="catalog-stale">前回の確認情報</small>':''}</a>`;
+  return `<a class="catalog-card compact-card" data-catalog-id="${esc(e.id)}" data-catalog-kind="${esc(e.kind)}" data-price="${known?e.price.amount:''}" data-context="${esc(e.comparisonKey||e.sourceUrl)}" href="${esc(safe(e.officialUrl))}" target="_blank" rel="noopener noreferrer"><span class="catalog-label">${esc(labelFor(e))}</span><span class="compact-main"><b>${esc(e.title)}</b>${e.photoDish?`<small>料理例：${esc(e.photoDish)}</small>`:''}<strong class="catalog-price${known?'':' unconfirmed'}">${esc(priceText(e))}</strong></span>${conditions.length?`<small class="catalog-terms">${esc(conditions.join(' · '))}</small>`:''}${e.verificationState==='last_known_good'?'<small class="catalog-stale">前回の確認情報</small>':''}</a>`;
 }
 function photoTile(e,kind){
   const known=knownPrice(e),w=Number(e.width)||0,h=Number(e.height)||0;
-  return `<a class="catalog-photo-card" data-catalog-photo="${esc(kind)}" data-catalog-id="${esc(e.id)}" data-price="${known?e.price.amount:''}" href="${esc(safe(e.officialUrl))}" target="_blank" rel="noopener noreferrer"><span class="catalog-photo-frame"><img src="${esc(safe(e.imageUrl))}" alt="${esc(e.title)}" ${w&&h?`width="${w}" height="${h}"`:''} loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="catalog-photo-caption"><small>${esc(labelFor(e))}</small><b>${esc(e.title)}</b><strong class="catalog-price${known?'':' unconfirmed'}">${esc(priceText(e))}</strong></span></a>`;
+  return `<a class="catalog-photo-card" data-catalog-photo="${esc(kind)}" data-catalog-id="${esc(e.id)}" data-price="${known?e.price.amount:''}" href="${esc(safe(e.officialUrl))}" target="_blank" rel="noopener noreferrer"><span class="catalog-photo-frame"><img src="${esc(safe(e.imageUrl))}" alt="${esc(e.photoDish||e.title)}" ${w&&h?`width="${w}" height="${h}"`:''} loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="catalog-photo-caption"><small>${esc(labelFor(e))}</small><b>${esc(e.title)}</b>${e.photoDish?`<small>料理例：${esc(e.photoDish)}</small>`:''}<strong class="catalog-price${known?'':' unconfirmed'}">${esc(priceText(e))}</strong></span></a>`;
 }
 function sakaiOrder(title){
   if(/お手軽/.test(title))return 1;

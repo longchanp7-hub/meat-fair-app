@@ -19,6 +19,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   const {selectMedia}=await import(pathToFileURL(path.resolve('app/gallery.mjs')));
   const fairs=JSON.parse(await fs.readFile('app/data/fairs.json','utf8'));
   const media=JSON.parse(await fs.readFile('app/data/gallery.json','utf8'));
+  const catalog=JSON.parse(await fs.readFile('app/data/catalog.json','utf8'));
+  const plusReviewed=catalog.entries.filter(e=>e.sourceMethod==='reviewed-official-plus-course-book');
   const brands=JSON.parse(await fs.readFile('app/data/brands.json','utf8')).brands;
   const stores=JSON.parse(await fs.readFile('app/data/stores.json','utf8'));
   const brandIds=new Set(brands.map(b=>b.id));
@@ -30,6 +32,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   try{
     const page=await browser.newPage({viewport:{width:390,height:900},timezoneId:'America/Los_Angeles'});
     page.setDefaultTimeout(12000);await page.emulateMedia({reducedMotion:'reduce'});
+    if(!process.env.PAGE_URL)await page.route('https://longchanp7-hub.github.io/meat-fair-app/images/amiyakitei-plus/*',async route=>{
+      const name=new URL(route.request().url()).pathname.split('/').at(-1);
+      if(!/^(otegaru|tanno|gyutan|zeitaku)-261214\.webp$/.test(name))return route.abort();
+      await route.fulfill({path:path.resolve('app/images/amiyakitei-plus',name),contentType:'image/webp'});
+    });
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     await page.goto(base+'?release='+Date.now(),{waitUntil:'domcontentloaded'});
     await page.locator('body[data-ready="true"]').waitFor({timeout:30000});
@@ -137,6 +144,21 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
         }
         if(brand.id==='amiyakitei-plus'){
           const txt=await card.innerText();assert.doesNotMatch(txt,/スタンダード 食べ放題|国産黒毛和牛 食べ放題|牛タン&和牛一頭買い|感激どんどん/,'regular or unrelated courses leaked into Amiyakitei Plus');
+          if(plusReviewed.length===4){
+            const photos=card.locator('[data-photo-stack="course"] [data-catalog-id]').filter({has:page.locator('img[src*="/images/amiyakitei-plus/"]')});
+            assert.equal(await photos.count(),4,'missing official Plus dish photos');
+            for(const course of plusReviewed){
+              const tile=card.locator(`[data-catalog-id="${course.id}"]`),img=tile.locator('img');
+              await img.scrollIntoViewIfNeeded();
+              await img.evaluate(i=>i.decode());
+              assert.equal(await img.getAttribute('alt'),course.photoDish);
+              assert.equal(await tile.getAttribute('data-price'),String(course.price.amount));
+              await tile.click();
+              assert.equal(await page.locator('#photo-viewer[open] img').getAttribute('alt'),course.photoDish);
+              assert.equal(await page.locator('#photo-viewer[open] a').getAttribute('href'),course.officialUrl);
+              await page.locator('#photo-viewer button').click();
+            }
+          }
         }
         await screenshotCard(brand.id,width);
         await page.locator('#clear-filter').click();

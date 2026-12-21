@@ -55,9 +55,9 @@ export const BRAND_PRESENTATION={
   },
   'amiyakitei-plus':{
     ...BASE,fairGallery:'amiyakitei',coursePhotos:true,
-    courseAllow:/黒毛和牛お手軽|黒毛和牛堪能|全メニュー贅沢|^(?:お手軽|堪能|贅沢)コース$/i,
+    courseAllow:/黒毛和牛お手軽|黒毛和牛堪能|全メニュー贅沢|^(?:お手軽|堪能|贅沢|牛上塩タン付\s*堪能)コース$/i,
     drinkAllow:/飲み放題/i,
-    note:'Plus専用フェア→Plusの3コース→飲み放題。通常のあみやき亭とは分けて表示'
+    note:'Plus専用フェア→Plusの通常コース→飲み放題。通常のあみやき亭とは分けて表示'
   },
   onyasai:{
     ...BASE,

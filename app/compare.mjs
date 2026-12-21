@@ -1,4 +1,4 @@
-import {selectCatalog} from './catalog.mjs?v=20260915-cleanup1';
+import {selectCatalog} from './catalog.mjs?v=20261222-plus1';
 import {selectFairRows,selectHighlights} from './brand-details.mjs?v=20260915-sakai1';
 import {isSupplementaryPhoto,mediaCaption,selectMedia} from './gallery.mjs?v=20260915-sakai1';
 import {campaignStatus} from './status.mjs';
@@ -36,7 +36,7 @@ export function compareCardData(brandId,rows,{fairs,media,catalog,health,tab,now
  if(tab==='active'){
   const course=selectCatalog(catalog,brandId,fairs,now).filter(e=>!e.campaignId&&e.kind==='course'&&e.planExistence==='confirmed'&&e.verificationState==='confirmed')
    .sort((a,b)=>courseRank(b)-courseRank(a)||(a.rank??999)-(b.rank??999))[0];
-  if(course)return {kind:'course',title:course.title,price:course.price?.taxIncluded===true&&Number.isFinite(course.price.amount)?course.price.text||'':'',image:photo(course.imageUrl),status:'通常コース',note};
+  if(course)return {kind:'course',title:course.title,price:course.price?.taxIncluded===true&&Number.isFinite(course.price.amount)?course.price.text||'':'',image:photo(course.imageUrl),status:'通常コース',pickup:course.photoDish||'',note};
  }
  return {kind:'empty',title:note,image:''};
 }

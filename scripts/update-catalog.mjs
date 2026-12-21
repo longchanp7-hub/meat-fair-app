@@ -12,6 +12,7 @@ import {reviewedSyabuyoStudentCatalog} from './syabuyo-reviewed-catalog.mjs';
 import {reviewedIchibanStudentCatalog} from './ichiban-reviewed-catalog.mjs';
 import {reviewedRoanCatalog,reconcileRoanCatalog} from './roan-reviewed-catalog.mjs';
 import {campaignStatus} from '../app/status.mjs';
+import {reviewedPlusCourses,preferReviewedPlusCourses,plusPhotoLocalUrl} from './amiyakitei-plus-reviewed-catalog.mjs';
 import {withFetchRetries} from './retry-fetch.mjs';
 
 const root=new URL('../app/data/',import.meta.url),stamp=new Date().toISOString(),now=Date.parse(stamp),TTL=172800000;
@@ -80,6 +81,7 @@ async function collectBrand(brand){
       if(brand.id==='syabuyo'&&!item.campaign)entries.push(...reviewedSyabuyoStudentCatalog(received.url,received.html,stamp));
       if(brand.id==='jukusei-ichiban'&&!item.campaign)entries.push(...reviewedIchibanStudentCatalog(received.url,received.html,stamp));
       if(brand.id==='roan'&&!item.campaign)entries.push(...reviewedRoanCatalog(received.url,received.html,stamp));
+      if(brand.id==='amiyakitei-plus'&&!item.campaign)entries.push(...reviewedPlusCourses(received.url,received.html,stamp));
       sources.push({...extracted.source,brandId:brand.id,requestedUrl:url});
       if(item.depth<2||item.campaign)for(const l of discoverCatalogLinks(received.html,received.url,brand))if(!visited.has(l.url))queue.push({...l,depth:item.campaign?1:item.depth+1,rank:l.rank+item.depth*.5});
     }catch(e){
@@ -88,14 +90,15 @@ async function collectBrand(brand){
       entries.push(...previous.entries.filter(e=>e.brandId===brand.id&&e.sourceUrl===url&&now-Date.parse(e.checkedAt)>=0&&now-Date.parse(e.checkedAt)<=TTL&&usableParent(e)).map(e=>({...e,verificationState:'last_known_good'})));
     }
   }
-  const deduped=dedupCatalog(entries);
+  const deduped=dedupCatalog(brand.id==='amiyakitei-plus'?preferReviewedPlusCourses(entries):entries);
   const reconciled=brand.id==='anrakutei'?reconcileAnrakuteiCatalog(deduped):brand.id==='roan'?reconcileRoanCatalog(deduped):deduped;
   const result=[];
   for(const e of reconciled){
     if(!usableParent(e))continue;
     if(e.imageUrl){
       try{
-        const d=await probe(e.imageUrl);
+        const local=plusPhotoLocalUrl(e);
+        const d=local?dimensions(await fs.readFile(local)):await probe(e.imageUrl);
         if(d.width<320||d.height<100||d.width/d.height>8||d.height/d.width>6)e.imageUrl=null;
         else Object.assign(e,d);
       }catch(err){errors.push({brandId:brand.id,url:e.imageUrl,error:err.message});e.imageUrl=null;}
