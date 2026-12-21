@@ -6,7 +6,7 @@ import {resolveAnnouncements} from './campaign-aliases.mjs';
 export const PROFILE = {
   'yakiniku-king':{scope:'main,article',head:'h1',paths:/^\/(?:news\/\d+\/?|menu_all\/season\/[^/]+\/?)$/},
   gyukaku:{scope:'#contents,main,article',head:'h1',paths:/^\/lp\/.+|^\/news\/news\.php$/},
-  syabuyo:{scope:'.area-contents,main',head:'h1.mod-heading,h1',paths:/^\/syabuyo\/$|^\/syabuyo\/(?:menu\/fair[^/]*\/|campaign\/(?:.*)?|gakusei\/index\.html)$/},
+  syabuyo:{scope:'.area-contents,main',head:'h1.mod-heading,h1',paths:/^\/syabuyo\/$|^\/syabuyo\/(?:menu\/fair[^/]*\/(?:index\.html)?|campaign\/(?:.*)?|gakusei\/index\.html)$/},
   yuzuan:{scope:'main',head:'h1',paths:/^\/news\/\d+\/$/},
   'washoku-sato':{scope:'article.news,article,main,.article-template',head:'h1,h2,h3',paths:/^\/news\/20\d{2}\/\d{2}\/\d+\.html$|^\/blogs\/news\/(?!tagged(?:\/|$))[^/?#]+\/?$/},
   amiyakitei:{scope:'main,.page_container_single',head:'h1.header-title,.page_container_single_title,h2',paths:/^\/atsugirifes(?:_no_coupon)?\/$|^\/topics\/\d+\/$/},
@@ -44,6 +44,7 @@ export function allowedDetail(brand,url){
   if(pressHost(u.hostname)){
     if(['amiyakitei','amiyakitei-plus'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000130952\.html\/?$/.test(u.pathname);
     if(['onyasai','gyukaku'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000018604\.html\/?$/.test(u.pathname);
+    if(brand.brandId==='syabuyo')return /^\/main\/html\/rd\/p\/\d+\.000017486\.html\/?$/.test(u.pathname);
     if(brand.brandId==='washoku-sato')return /^\/main\/html\/rd\/p\/\d+\.000122416\.html\/?$/.test(u.pathname);
     return false;
   }
@@ -97,7 +98,7 @@ export function datesFor(page,url){
   const urlYear=new URL(url).pathname.match(/\/(20\d{2})(?:\/|\d{2}_)/)?.[1];
   const year=+(urlYear||page.publishedDate?.slice(0,4)||0)||null;
   const t=page.bodyText;
-  const labelled=t.match(/(?:販売期間|開催期間|実施期間|提供期間|キャンペーン期間|販売開始日)[:：\s】]*([\s\S]{0,180})/);
+  const labelled=t.match(/(?:販売期間|開催期間|実施期間|提供期間|対象期間|キャンペーン期間|販売開始日)[:：\s】]*([\s\S]{0,180})/);
   const labelPeriod=labelled?parsePeriod(labelled[1],year):null;
   const titlePeriod=parsePeriod(page.title,year);
   // Explicit full-year period in LP text beats a publication date/anniversary in the title.

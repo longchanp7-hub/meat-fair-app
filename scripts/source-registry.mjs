@@ -12,6 +12,8 @@ export const SOURCES = [
   ]},
   { brandId:'syabuyo', name:'しゃぶ葉', category:'shabu', priority:3, sources:[
     { type:'brand_top', url:'https://www.skylark.co.jp/syabuyo/', primary:true },
+    { type:'seasonal_index', url:'https://www.skylark.co.jp/syabuyo/menu/', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000000761.000017486.html', campaignTitle:'生本ずわい蟹＆黒毛和牛 食べ放題', primary:false },
     { type:'campaign_detail', url:'https://www.skylark.co.jp/syabuyo/menu/fair_nov/', campaignTitle:'ラムしゃぶ麻辣湯フェア', primary:false }
   ]},
   { brandId:'yuzuan', name:'ゆず庵', category:'shabu', priority:4, sources:[

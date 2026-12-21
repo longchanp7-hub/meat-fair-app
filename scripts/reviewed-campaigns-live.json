@@ -2,6 +2,40 @@
   "schemaVersion": 1,
   "reviews": [
     {
+      "brandId": "syabuyo",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000761.000017486.html",
+      "reviewedAt": "2026-12-21T21:55:00.000Z",
+      "contentHash": "3275dc9159a31c4cc09d655c71d308e266fec9594b1ae3ee0f77c6366cb20971",
+      "semanticGuard": true,
+      "semanticTerms": [
+        "生本ずわい蟹",
+        "黒毛和牛",
+        "対象期間",
+        "9,899円"
+      ],
+      "fields": {
+        "title": "生本ずわい蟹＆黒毛和牛 食べ放題",
+        "startDate": "2026-12-03",
+        "endDate": "2026-12-24",
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "regionScope": "national",
+        "price": null,
+        "priceText": "平日ディナー大人 税込9,899円",
+        "weekdayCondition": "16時からのディナー限定",
+        "limitedIngredients": [
+          "生本ずわい蟹",
+          "黒毛和牛"
+        ],
+        "conditions": [
+          "数量限定・なくなり次第終了",
+          "一部店舗は価格・時間が異なります"
+        ],
+        "imageUrl": "https://prcdn.freetls.fastly.net/release_image/17486/761/17486-761-0d37c4a85d8a75a8e2c927e9cf30a273-1125x900.jpg"
+      }
+    },
+    {
       "brandId": "kalubi-taisho",
       "officialUrl": "https://www.kalubi-taisho.com/campaign/4696/",
       "reviewedAt": "2026-12-21T21:45:00.000Z",

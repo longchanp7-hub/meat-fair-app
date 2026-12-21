@@ -128,3 +128,13 @@ test('regular and Plus event feeds stay separate; corporate press redirects keep
  const menu='https://www.sato-res.com/pages/sato-menu';assert.ok(sato.sources.some(x=>x.url===menu));
  assert.ok(discoverLinks(sato,'<a href="/blogs/news/20261204-sato-kanitabehodai">期間限定 かに食べ放題</a>',menu).some(x=>x.url.endsWith('sato-kanitabehodai')));
 });
+
+test('the labelled target period wins over historical statistics in a press release',()=>{
+ const c={title:'生本ずわい蟹＆黒毛和牛がディナー限定',publishedDate:'2026-11-26',bodyText:'注文本数 2024年12月9日～25日・2025年12月1日～23日。 ■対象期間 2026年12月3日（木）～24日（木） 数量限定'};
+ const b=SOURCES.find(x=>x.brandId==='syabuyo');
+ const u='https://prtimes.com/main/html/rd/p/000000761.000017486.html';
+ assert.ok(allowedDetail(b,u));
+ assert.ok(allowedDetail(b,'https://www.skylark.co.jp/syabuyo/menu/fair_dec1/index.html'));
+ assert.equal(allowedDetail(b,'https://prtimes.com/main/html/rd/p/000000761.000122416.html'),false);
+ assert.deepEqual(datesFor(c,u),{startDate:'2026-12-03',endDate:'2026-12-24',endDateText:null});
+});
