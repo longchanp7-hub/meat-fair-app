@@ -21,3 +21,13 @@ test('open-ended reviewed live listing expires after lost verification, not base
  assert.equal(campaignStatus(row,new Date('2026-12-29T01:00:01Z')).state,'ended');
  assert.equal(campaignStatus({...row,endDate:'2027-01-10'},new Date('2026-12-30T00:00:00Z')).state,'active');
 });
+test('Roan Grand course remains after the daily catalog removes campaign-hero duplicates', async()=>{
+ const {extractCatalogPage}=await import('../scripts/catalog-extract.mjs');
+ const url='https://ameblo.jp/0141roan/entry-12987176180.html';
+ const hero='https://www.good-promise.co.jp/roan-lp/images/hero.jpg';
+ const html='<main><p>グランコース 大人 平日 4,708円 土日祝 4,808円</p><p>かにコース 大人 12,078円 (税込)</p><img src="'+hero+'" alt="出汁にくぐらせる大赤海老しゃぶしゃぶ"><img src="https://www.good-promise.co.jp/roan-lp/images/ebi-shabu.jpg" alt="大赤海老しゃぶしゃぶ"></main>';
+ const {items}=extractCatalogPage(html,url,{id:'roan'},{campaign:{id:'roan',contentHash:'example',imageUrl:hero}});
+ const emitted=items.filter(x=>x.imageUrl!==hero);
+ assert.equal(emitted.find(x=>x.title==='グランコース')?.price.amount,4708);
+ assert.equal(emitted.find(x=>x.title==='かにコース')?.price.amount,12078);
+});

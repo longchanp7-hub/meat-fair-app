@@ -62,7 +62,7 @@ export function profileCatalog(brand,root,url,{photos,campaign=null}={}){
         const node=one(root,'p')||root;
         if(gran){
           const conditions='平日ディナーは税込'+gran[1]+'、土日祝は税込'+gran[2]+'。平日ランチは提供なし。';
-          add('グランコース',node,{image:photosOnPage.find(x=>/出汁にくぐらせる大赤海老しゃぶしゃぶ/.test(x.title)),priceText:'税込'+gran[1]+'〜',conditions,evidence:'公式料金表：グランコース 大人。'+conditions});
+          add('グランコース',node,{image:photosOnPage.find(x=>x.title.trim()==='大赤海老しゃぶしゃぶ'&&x.imageUrl!==campaign.imageUrl),priceText:'税込'+gran[1]+'〜',conditions,evidence:'公式料金表：グランコース 大人。'+conditions});
         }
         if(kani)add('かにコース',node,{image:photosOnPage.find(x=>/山盛りのずわいがに/.test(x.title)),priceText:'税込'+kani[1],conditions:'本ずわいがにと海鮮食べ放題。店舗ごとの料金は公式案内へ。',evidence:'公式料金表：かにコース 大人 税込'+kani[1]+'。'});
       }else if(campaign.priceText&&campaign.targetCourses?.length){
