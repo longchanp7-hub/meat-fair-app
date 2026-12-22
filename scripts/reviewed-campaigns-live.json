@@ -634,39 +634,53 @@
     },
     {
       "brandId": "roan",
-      "officialUrl": "https://ameblo.jp/0141roan/entry-12982836513.html",
+      "officialUrl": "https://ameblo.jp/0141roan/entry-12987176180.html",
       "semanticTerms": [
         "大海鮮フェア",
-        "大赤海老"
+        "開催中",
+        "露菴全9店舗",
+        "4,708円",
+        "4,808円",
+        "大赤海老しゃぶしゃぶ",
+        "北海道産ホタテ",
+        "カキフライ",
+        "うなぎの蒲焼",
+        "平日ランチの提供はありません",
+        "12,078円"
       ],
       "fields": {
-        "title": "大海鮮フェア ホタテ・大赤海老・うなぎ食べ放題",
+        "title": "大海鮮フェア",
         "startDate": null,
         "endDate": null,
         "price": 4708,
-        "priceText": "グランコース 大人平日 税込4,708円〜",
+        "priceText": "グランコース 大人 税込4,708円〜",
         "limitedIngredients": [
-          "ホタテ",
-          "大赤海老"
+          "大赤海老しゃぶしゃぶ",
+          "北海道産ホタテ",
+          "カキフライ",
+          "うなぎしゃぶしゃぶ",
+          "うなぎの蒲焼"
         ],
         "targetCourses": [
           "グランコース",
           "かにコース"
         ],
         "conditions": [
-          "露菴9店舗で開催中との公式案内。終了日は未発表。",
-          "対象5品はグランコース・かにコース限定。",
-          "税込4,708円は大人平日グランコースの参考料金。曜日・店舗・コースで異なります。"
+          "全9店舗で開催中。豊川店・浜松店も対象。終了日は未発表。",
+          "グランコースは大人平日ディナー4,708円、土日祝4,808円（税込）。平日ランチは提供なし。",
+          "海鮮5品はグランコース・かにコース対象。かにコースは大人12,078円（税込）。店舗ごとの料金・時間は公式案内を確認してください。"
         ],
         "allYouCanEat": true,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": "https://www.good-promise.co.jp/roan-lp/images/ebi-shabu.jpg"
+        "imageUrl": "https://www.good-promise.co.jp/roan-lp/images/hero.jpg",
+        "staleAfterDays": 7
       },
-      "reviewedAt": "2026-11-25T00:45:00.000Z",
-      "contentHash": "2b5687cf5a89bfb9c3c3abccb7aac922d580892d1dd56c322606ab06523069d7",
+      "reviewedAt": "2026-12-22T01:07:00.000Z",
+      "contentHash": "dab65e12aecf183530ea5047e2b3354b88cf04365a72c6ba7d1a2c11997e6fbc",
       "semanticGuard": true,
-      "allowBodyDateEvidence": true
+      "allowBodyDateEvidence": true,
+      "requiresListing": true
     },
     {
       "brandId": "asakuma",

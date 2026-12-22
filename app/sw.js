@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261222-plus1';
+const CACHE='meat-fair-shell-v20261222-campaign-sources1';
 
 const SHELL=[
   './',

@@ -7,6 +7,7 @@ import {validateDataset,validateCampaign} from './quality-gate.mjs';
 import {campaignId} from './fair-utils.mjs';
 import {parseHtml,text,httpUrl,all} from './html-document.mjs';
 import {extractPage,discoverLinks,allowedDetail,allowedSourceHost,canonicalPressUrl,datesFor,selectImage,dedupCampaigns,FOOD_TITLE,NON_FOOD,ENDED} from './site-profiles.mjs';
+import {excludedCampaign} from './campaign-aliases.mjs';
 import {withFetchRetries} from './retry-fetch.mjs';
 
 const OUT=new URL('../app/data/fairs.json',import.meta.url);
@@ -58,6 +59,7 @@ async function processBrand(brand){
         queue.set(u,{url:u,title:source.campaignTitle||'',sourceUrl:source.url,type:source.type});
       }
       for(const l of discoverLinks(brand,result.html,source.url)){
+        if(excludedCampaign(brand.brandId,l.url))continue;
         listed.set(l.url,true);
         if(!knownReview(brand.brandId,l.url)){
           if(NON_FOOD.test(l.title)||/写真投稿|投稿キャンペーン|フォロー.?リプライ|スピードくじ/.test(l.title))continue;
@@ -81,6 +83,7 @@ async function processBrand(brand){
   for(const link of limited){
     try{
       const {html,finalUrl}=await fetchPage(link.url,brand);
+      if(excludedCampaign(brand.brandId,finalUrl))continue;
       if(!allowedDetail(brand,finalUrl))throw Error('unexpected_redirect_path');
       const p=extractPage(brand,html,finalUrl,link.title);
       const review=knownReview(brand.brandId,finalUrl);

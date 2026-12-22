@@ -54,7 +54,18 @@ export function profileCatalog(brand,root,url,{photos,campaign=null}={}){
       if(COURSE.test(title)&&tax(title)&&title.length<180&&!/以上をご注文|追加料金|だし|タレ|お子様|土・日|フェス|キャンペーン/.test(title))add(title,img.node,{image:img,priceText:title,group:url+'|campaign-courses'});
     }
     if(brand.id==='roan'){
-      if(campaign.priceText&&campaign.targetCourses?.length){
+      if(p==='/0141roan/entry-12987176180.html'){
+        const body=normal(text(root));
+        const gran=body.match(/グランコース 大人 平日 ([0-9,]+円) 土日祝 ([0-9,]+円)/);
+        const kani=body.match(/かにコース 大人 ([0-9,]+円) \(税込\)/);
+        const photosOnPage=photos(root,url);
+        const node=one(root,'p')||root;
+        if(gran){
+          const conditions='平日ディナーは税込'+gran[1]+'、土日祝は税込'+gran[2]+'。平日ランチは提供なし。';
+          add('グランコース',node,{image:photosOnPage.find(x=>/出汁にくぐらせる大赤海老しゃぶしゃぶ/.test(x.title)),priceText:'税込'+gran[1]+'〜',conditions,evidence:'公式料金表：グランコース 大人。'+conditions});
+        }
+        if(kani)add('かにコース',node,{image:photosOnPage.find(x=>/山盛りのずわいがに/.test(x.title)),priceText:'税込'+kani[1],conditions:'本ずわいがにと海鮮食べ放題。店舗ごとの料金は公式案内へ。',evidence:'公式料金表：かにコース 大人 税込'+kani[1]+'。'});
+      }else if(campaign.priceText&&campaign.targetCourses?.length){
         const name=campaign.targetCourses.join('／');
         const pnode=one(root,'p')||root;
         add(name,pnode,{priceText:campaign.priceText,conditions:[campaign.priceText,...(campaign.conditions||[])].join(' '),group:url,evidence:[campaign.priceText,text(root)].join(' ')});
