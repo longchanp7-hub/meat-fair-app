@@ -1,4 +1,4 @@
-import {selectCatalog} from './catalog.mjs?v=20261222-plus1';
+import {selectCatalog} from './catalog.mjs?v=20261222-roan-ui1';
 import {selectFairRows,selectHighlights} from './brand-details.mjs?v=20260915-sakai1';
 import {isSupplementaryPhoto,mediaCaption,selectMedia} from './gallery.mjs?v=20260915-sakai1';
 import {campaignStatus} from './status.mjs';
@@ -43,7 +43,7 @@ export function compareCardData(brandId,rows,{fairs,media,catalog,health,tab,now
 export function renderCompareCard(brand,card,{selected=false,period=''}={}){
  const chip=(label,cls='')=>label?`<span class="compare-badge ${cls}">${esc(label)}</span>`:'';
  return `<button type="button" class="brand compare-card${selected?' selected':''}" data-brand="${esc(brand.id)}" data-compare-kind="${card.kind}"${card.id?` data-compare-campaign="${esc(card.id)}"`:''} aria-pressed="${selected}">
- <span class="compare-photo"><span class="compare-photo-empty">${card.image?'画像なし':'写真なし'}</span>${card.image?`<img src="${esc(card.image)}" alt="" loading="lazy" decoding="async" width="74" height="80" referrerpolicy="no-referrer">`:''}</span>
+ <span class="compare-photo"><span class="compare-photo-empty"${card.image?' hidden':''}>${card.image?'画像なし':'写真なし'}</span>${card.image?`<img src="${esc(card.image)}" alt="" loading="lazy" decoding="async" width="74" height="80" referrerpolicy="no-referrer">`:''}</span>
  <span class="compare-copy"><span class="compare-top"><b>${esc(brand.name)}</b>${chip(card.status,card.ending?'ending':'')}${chip(card.new?'新着':'')}${card.kind==='fair'&&card.status==='開催中'&&!card.new?'<span class="featured-mark" aria-hidden="true">注目フェア</span>':''}</span>
  <span class="compare-title" title="${esc(card.title)}">${esc(card.title)}</span>${card.pickup?`<span class="compare-pickup" title="${esc(card.pickup)}"><small>目玉</small> ${esc(card.pickup)}</span>`:''}
  ${card.price?`<strong class="compare-price">${esc(card.price)}</strong>`:''}

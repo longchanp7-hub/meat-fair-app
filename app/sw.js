@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261222-campaign-sources1';
+const CACHE='meat-fair-shell-v20261222-roan-ui1';
 
 const SHELL=[
   './',
@@ -9,9 +9,9 @@ const SHELL=[
   './styles.css',
   './compare.css',
   './compare.mjs',
-  './app.js?v=20261222-plus1',
+  './app.js?v=20261222-roan-ui1',
   './compare.css?v=20261222-compare2',
-  './compare.mjs?v=20261222-plus1',
+  './compare.mjs?v=20261222-roan-ui1',
   './details.css',
   './details.css?v=20261222-detail1',
   './photo-viewer.mjs',
@@ -23,10 +23,10 @@ const SHELL=[
   './gallery-plan.mjs',
   './gallery-semantics.mjs',
   './catalog.mjs',
-  './catalog.mjs?v=20261222-plus1',
+  './catalog.mjs?v=20261222-roan-ui1',
   './catalog-reviewed-bridge.mjs',
   './presentation.mjs',
-  './presentation.mjs?v=20261222-plus1',
+  './presentation.mjs?v=20261222-roan-ui1',
   './status.mjs',
   './manifest.webmanifest',
   './icons/icon-192.png',

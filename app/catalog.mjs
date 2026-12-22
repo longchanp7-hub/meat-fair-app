@@ -1,7 +1,7 @@
 import {reviewedCatalogFallbacks} from './catalog-reviewed-bridge.mjs?v=20260915-sakai2';
 import {campaignStatus} from './status.mjs';
 import {selectMedia} from './gallery.mjs?v=20260915-sakai1';
-import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20261222-plus1';
+import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20261222-roan-ui1';
 const TTL=48*60*60*1000;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:'';}catch{return '';}};
@@ -102,12 +102,22 @@ function roanRange(entries,pattern,title,service,id){
 function compactRoan(entries){
   const merged=[
     roanRange(entries,/旬菜ビュッフェ ランチ/,'旬菜ビュッフェ ランチ','ランチ','lunch'),
+    roanRange(entries,/旬菜ビュッフェ ディナー/,'旬菜ビュッフェ ディナー','ディナー','buffet-dinner'),
     roanRange(entries,/三元豚しゃぶと旬菜ビュッフェ/,'三元豚しゃぶと旬菜ビュッフェ','ディナー','pork-dinner'),
     roanRange(entries,/厳選牛しゃぶと旬菜ビュッフェ/,'厳選牛しゃぶと旬菜ビュッフェ','ディナー','beef-dinner')
   ].filter(Boolean);
   const reviewedDrinks=entries.filter(e=>e.kind==='drink'&&/（豊川店）/.test(String(e.title||'')));
   const drinks=reviewedDrinks.length?reviewedDrinks:entries.filter(e=>e.kind==='drink');
-  return [...merged,...drinks];
+  const currentSeason=entries.filter(e=>e.kind==='course'&&e.campaignId&&knownPrice(e)&&
+    e.sourceUrl==='https://ameblo.jp/0141roan/entry-12987176180.html'&&/^(?:グラン|かに)コース$/.test(e.title))
+    .map(e=>{
+      const isGrand=e.title==='グランコース';
+      const weekly=isGrand&&norm(e.evidenceText).match(/土日祝は税込([0-9,]+円)/)?.[1];
+      const conditions=weekly?['平日ディナー',`土日祝 税込${weekly}`]:[];
+      return {...e,context:{...e.context,service:'期間限定',days:conditions.join('／'),audience:'大人'},
+        comparisonKey:`roan-seasonal|${e.title}`};
+    });
+  return [...merged,...currentSeason,...drinks];
 }
 function reviewedLayoutEntries(brandId,current,fallback){
   let entries=dedupeSemantic([...current,...fallback]);

@@ -80,3 +80,14 @@ test('an image-only alcohol plan is not removed merely because a soft drink plan
  const rows=dedupCatalog([entry({kind:'drink',title:'飲み放題',price:{amount:null}}),entry({id:'soft',kind:'drink',title:'ドリンクバー',price:{amount:385,taxIncluded:true}})]);
  assert.equal(rows.length,2);
 });
+test('Roan shows confirmed adult courses distinctly and keeps ordinary dinner',()=>{
+ const url='https://ameblo.jp/0141roan/entry-12987176180.html';
+ const c={id:'winter',brandId:'roan',contentHash:'current'};
+ const make=(id,title,amount,extra={})=>entry({id,title,brandId:'roan',price:{amount,text:'税込'+amount.toLocaleString('ja-JP')+'円',taxIncluded:true},...extra});
+ const current={sourceUrl:url,officialUrl:url,campaignId:c.id,parentHash:c.contentHash};
+ const allFairs={updatedAt:'x',campaigns:[c]};
+ const rows=[make('ordinary','旬菜ビュッフェ ディナー（平日）',2880),make('grand','グランコース',4708,{...current,evidenceText:'土日祝は税込4,808円。'}),make('crab','かにコース',12078,current),make('school','グランコース（小学生）',2354,current),make('stale','かにコース',8800,{...current,parentHash:'old'})];
+ const html=renderCatalog({...brand,id:'roan'},{schemaVersion:1,fairsUpdatedAt:'x',entries:rows},allFairs,{},now);
+ for(const v of ['旬菜ビュッフェ ディナー','グランコース','かにコース','4,708','4,808','12,078','2,880'])assert.ok(html.includes(v),v);
+ assert.doesNotMatch(html,/2,354|8,800/);
+});

@@ -24,3 +24,8 @@ test('unavailable and no matching fair are different, and rendering is escaped',
  const rendered=renderCompareCard({id:'gyukaku',name:'<牛角>'},empty,{selected:true});
  assert.match(rendered,/&lt;牛角&gt;/);assert.match(rendered,/aria-pressed="true"/);assert.doesNotMatch(rendered,/<img/);
 });
+test('comparison image placeholder starts hidden only when an image is available',()=>{
+ const brand={id:'test',name:'テスト'};
+ assert.match(renderCompareCard(brand,{kind:'fair',image:'https://example.com/meal.jpg'}),/class="compare-photo-empty" hidden>画像なし/);
+ assert.match(renderCompareCard(brand,{kind:'empty',image:''}),/class="compare-photo-empty">写真なし/);
+});

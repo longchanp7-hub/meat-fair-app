@@ -1,9 +1,9 @@
 import {enablePhotoViewer} from './photo-viewer.mjs?v=20261222-detail1';
-import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-plus1';
+import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-roan-ui1';
 import {selectPromotions,selectFairRows} from './brand-details.mjs?v=20260915-sakai1';
 import {renderGallery,enhanceGalleries} from './gallery.mjs?v=20260915-sakai1';
-import {renderCatalog} from './catalog.mjs?v=20261222-plus1';
-import {visibleBrand} from './presentation.mjs?v=20261222-plus1';
+import {renderCatalog} from './catalog.mjs?v=20261222-roan-ui1';
+import {visibleBrand} from './presentation.mjs?v=20261222-roan-ui1';
 import {campaignStatus} from './status.mjs';
 const AREA_ORDER=['toyohashi','toyokawa','gamagori','okazaki','hamamatsu'];
 const AREA_LABEL={toyohashi:'豊橋',toyokawa:'豊川',gamagori:'蒲郡',okazaki:'岡崎',hamamatsu:'浜松'};
@@ -38,7 +38,7 @@ function renderBrands(){
   return renderCompareCard(b,card,{selected:brandFilter===b.id,period:card.id?fmtDate(rows.find(c=>c.id===card.id)):''});
  }).join('');
  for(const img of g.querySelectorAll('img')){
-  const failed=()=>{img.remove();};
+  const failed=()=>{const placeholder=img.previousElementSibling;if(placeholder)placeholder.hidden=false;img.remove();};
   img.addEventListener('error',failed,{once:true});
   if(img.complete&&!img.naturalWidth&&img.currentSrc)failed();
  }

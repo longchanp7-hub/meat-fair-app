@@ -67,10 +67,10 @@ export const BRAND_PRESENTATION={
   },
   roan:{
     ...BASE,
-    courseAllow:/旬菜ビュッフェ|三元豚しゃぶ|厳選牛しゃぶ/i,
+    courseAllow:/旬菜ビュッフェ|三元豚しゃぶ|厳選牛しゃぶ|^(?:グラン|かに)コース$/i,
     courseDeny:/麻辣湯|海鮮/i,
     drinkAllow:/飲み放題|ドリンクバー/i,
-    note:'フェアは上で見せ、通常料金はランチ／三元豚ディナー／厳選牛ディナー／飲み放題だけに集約'
+    note:'フェアは上で見せ、通常料金はランチとディナーを集約、公式確認済みの季節コースは別枠'
   },
   'kalubi-taisho':{
     ...BASE,
