@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261222-roan-ui1';
+const CACHE='meat-fair-shell-v20261222-wagyu1';
 
 const SHELL=[
   './',
@@ -28,10 +28,10 @@ const SHELL=[
   './presentation.mjs',
   './presentation.mjs?v=20261222-roan-ui1',
   './status.mjs',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png'
+  './manifest.webmanifest?v=20261222-wagyu1',
+  './icons/icon-192.png?v=20261222-wagyu1',
+  './icons/icon-512.png?v=20261222-wagyu1',
+  './icons/icon-maskable-512.png?v=20261222-wagyu1'
 ];
 
 const DATA_PATHS=[
