@@ -22,7 +22,11 @@ export function reviewSemanticallySupported(review,page,dates){
     && /開催中|販売中|提供中/.test(title)
     && !/終了|予告|予定/.test(title)
     && page.scopedImages?.includes(liveAsset);
-  if((!liveStartEvidence&&!dateSupported(body,dates,f.startDate,'startDate',review.allowBodyDateEvidence))||!dateSupported(body,dates,f.endDate,'endDate',review.allowBodyDateEvidence))return false;
+  // The exact end date can be cross-verified on the primary page while the issuer's alternate release gives only an approximate period.
+  // This narrowly scoped evidence is allowed only for an explicit fallback, and never overrules a contradictory parsed end date.
+  const a=review.canonicalEndEvidence;
+  const corroboratedEnd=!!(review.fallbackFor&&a?.sourceUrl===review.fallbackFor&&a.date===f.endDate&&a.text&&body.includes(norm(a.text))&&!dates?.endDate);
+  if((!liveStartEvidence&&!dateSupported(body,dates,f.startDate,'startDate',review.allowBodyDateEvidence))||(!corroboratedEnd&&!dateSupported(body,dates,f.endDate,'endDate',review.allowBodyDateEvidence)))return false;
   const explicitTerms=(review.semanticTerms||[]).map(norm).filter(x=>x.length>=2);
   const titleTokens=explicitTerms.length?explicitTerms:norm(f.title).split(/[「」『』【】（）()・,，。:：〜～-]+/).filter(x=>x.length>=3);
   if(explicitTerms.length){
@@ -32,4 +36,12 @@ export function reviewSemanticallySupported(review,page,dates){
   if((f.limitedIngredients||[]).length&&!f.limitedIngredients.some(x=>body.includes(norm(x))))return false;
   if(f.allYouCanEat===true&&!(/食べ放題/.test(page.bodyText||'')||(f.targetCourses||[]).some(x=>/コース/.test(x))))return false;
   return true;
+}
+
+export function fallbackEligible(review,primaryFailures,now){
+  if(!review?.fallbackFor)return true;
+  if(!primaryFailures.has(review.fallbackFor))return false;
+  if(!review.maxFallbackAgeDays)return true;
+  const checked=Date.parse(review.reviewedAt||'');
+  return Number.isFinite(checked)&&now>=checked&&now-checked<=review.maxFallbackAgeDays*86400000;
 }
