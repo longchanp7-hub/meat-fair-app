@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import {SOURCES} from './source-registry.mjs';
 import {TARGET_BRANDS} from './target-brands.mjs';
-import {reviewSemanticallySupported} from './review-guard.mjs';
+import {reviewSemanticallySupported,fallbackEligible} from './review-guard.mjs';
 import {validateDataset,validateCampaign} from './quality-gate.mjs';
 import {campaignId} from './fair-utils.mjs';
 import {parseHtml,text,httpUrl,all} from './html-document.mjs';
@@ -48,7 +48,7 @@ function oldAt(brandId,url){return current.campaigns.find(c=>c.brandId===brandId
 function noReviewFood(title){return FOOD_TITLE.test(title)&&!NON_FOOD.test(title)&&!/写真投稿|投稿キャンペーン|フォロー.?リプライ|スピードくじ/.test(title)&&!/^食べ放題コースはこちら|^選べる|^【公式】|^メニュー|^お知らせ$/.test(title);}
 
 async function processBrand(brand){
-  const errors=[],roots=[],listed=new Map(),queue=new Map(),proposed=[],accepted=[],failedUrls=new Set();
+  const errors=[],roots=[],listed=new Map(),queue=new Map(),proposed=[],accepted=[],failedUrls=new Set(),primaryFailures=new Set();
   const reviews=catalog.reviews.filter(r=>r.brandId===brand.brandId);
   for(const source of brand.sources){
     try{
@@ -69,7 +69,7 @@ async function processBrand(brand){
         }
         if(!queue.has(l.url))queue.set(l.url,{...l,type:source.type});
       }
-    }catch(e){errors.push({url:source.url,error:e.message,kind:'index'});}
+    }catch(e){errors.push({url:source.url,error:e.message,kind:'index'});if(['campaign_detail','current_menu'].includes(source.type)){primaryFailures.add(source.url);failedUrls.add(source.url);}}
   }
   // Exact reviewed detail URLs cover image-only announcements and secondary official links.
   // An unbounded, no-longer-listed offer is not kept alive simply because its archive survives.
@@ -88,6 +88,7 @@ async function processBrand(brand){
       const p=extractPage(brand,html,finalUrl,link.title);
       const review=knownReview(brand.brandId,finalUrl);
       const d=datesFor(p,finalUrl);
+      if(review?.fallbackFor&&!fallbackEligible(review,primaryFailures,now.getTime()))continue;
       const exactReviewed=!!review&&review.contentHash===p.hash;
       const semanticReviewed=!!review&&!exactReviewed&&reviewSemanticallySupported(review,p,d);
       const reviewed=exactReviewed||semanticReviewed;
@@ -108,6 +109,10 @@ async function processBrand(brand){
       };
       const observedImage=c.imageUrl;
       if(reviewed)c={...c,...review.fields};
+      if(reviewed&&review.fallbackFor){
+        c.statusEvidence='reviewed_official_announcement_fallback';
+        if(review.maxFallbackAgeDays){c.lastVerifiedAt=review.reviewedAt;c.verificationState='last_known_good';c.staleAfterDays=review.maxFallbackAgeDays;}
+      }
       if(semanticReviewed&&observedImage)c.imageUrl=observedImage;
       else if(reviewed&&c.imageUrl)c.imageUrl=httpUrl(c.imageUrl,finalUrl);
       c.lifecycleStatus=periodState(c);
@@ -122,7 +127,7 @@ async function processBrand(brand){
         const listedNow=listed.has(finalUrl)||listed.has(link.url);
         if(review.requiresListing&&!listedNow)c.lifecycleStatus='stale_unverified';
         if(!review.requiresListing&&!stillRecent(c,90)&&c.startDate)c.lifecycleStatus='stale_unverified';
-        if(live(c))c.statusEvidence=listedNow?'official_listing_rechecked':semanticReviewed?'reviewed_semantic_recheck':'reviewed_recent_announcement';
+        if(live(c)&&!review.fallbackFor)c.statusEvidence=listedNow?'official_listing_rechecked':semanticReviewed?'reviewed_semantic_recheck':'reviewed_recent_announcement';
       }
       const invalid=validateCampaign(c);if(invalid.length)throw Error(invalid.join(', '));
       proposed.push(c);
@@ -134,6 +139,9 @@ async function processBrand(brand){
   const previous=current.campaigns.filter(c=>c.brandId===brand.brandId);
   for(const old of previous){
     const already=accepted.some(c=>canonicalPressUrl(c.officialUrl)===canonicalPressUrl(old.officialUrl));
+    const oldReview=knownReview(brand.brandId,old.officialUrl);
+    if(oldReview?.fallbackFor&&!fallbackEligible(oldReview,primaryFailures,now.getTime()))continue;
+    if(accepted.some(c=>!!knownReview(brand.brandId,c.officialUrl)?.fallbackFor&&canonicalPressUrl(knownReview(brand.brandId,c.officialUrl).fallbackFor)===canonicalPressUrl(old.officialUrl)))continue;
     if(!already&&(roots.length===0||Array.from(failedUrls).some(url=>canonicalPressUrl(url)===canonicalPressUrl(old.officialUrl)))){
       const age=(now-new Date(old.lastVerifiedAt||old.fetchedAt||0))/DAY;
       if(age<=7)accepted.push({...old,verificationState:'last_known_good',lifecycleStatus:periodState(old)});
@@ -141,10 +149,11 @@ async function processBrand(brand){
   }
   const rows=dedupCampaigns(accepted).filter(live),pending=proposed.filter(c=>c.lifecycleStatus==='stale_unverified'&&(!c.endDate||c.endDate>=today));
   const hasLive=rows.some(live),sourceOk=roots.length>0;
-  const degraded=errors.some(e=>e.kind==='detail'&&reviews.some(r=>r.officialUrl===e.url))||entries.length>48;
+  const degraded=errors.some(e=>e.kind==='detail'&&reviews.some(r=>r.officialUrl===e.url))||entries.length>48||accepted.some(c=>c.statusEvidence==='reviewed_official_announcement_fallback');
   const changedReview=pending.some(c=>c.statusEvidence==='official_content_changed_review_required'&&(!c.endDate||c.endDate>=today));
   const needsReview=pending.length>0;
-  const status=!sourceOk?'unavailable':hasLive?(degraded||changedReview?'partial':'ok'):needsReview?'needs_review':'ok';
+  const unconfirmedPrimary=reviews.some(r=>r.fallbackFor&&primaryFailures.has(r.fallbackFor));
+  const status=!sourceOk?'unavailable':hasLive?(degraded||changedReview||unconfirmedPrimary?'partial':'ok'):needsReview||unconfirmedPrimary?'needs_review':'ok';
   return{rows,candidates:proposed,errors:errors.map(e=>({brandId:brand.brandId,...e})),health:{brandId:brand.brandId,status,sourceOk,
     checkedAt:stamp,lastSuccessAt:sourceOk?stamp:current.sourceHealth?.find(h=>h.brandId===brand.brandId)?.lastSuccessAt||null,
     sourceCount:brand.sources.length,readSourceCount:roots.length,discoveredCount:entries.length,checkedDetailCount:limited.length,
