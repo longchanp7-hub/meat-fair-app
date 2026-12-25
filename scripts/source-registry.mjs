@@ -3,7 +3,9 @@
 export const SOURCES = [
   { brandId:'yakiniku-king', name:'焼肉きんぐ', category:'yakiniku', priority:1, sources:[
     { type:'news_index', url:'https://www.yakiniku-king.jp/news/', primary:true },
-    { type:'seasonal_index', url:'https://www.yakiniku-king.jp/menu_all/season', primary:true }
+    { type:'seasonal_index', url:'https://www.yakiniku-king.jp/menu_all/season', primary:true },
+    { type:'current_menu', url:'https://www.yakiniku-king.jp/menu_all/season/2611_hokkaidofair/', campaignTitle:'北海道フェア', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001566.000044964.html', campaignTitle:'北海道フェア', primary:false }
   ]},
   { brandId:'gyukaku', name:'牛角', category:'yakiniku', priority:2, sources:[
     { type:'brand_top', url:'https://www.gyukaku.ne.jp/', primary:true },
@@ -19,7 +21,13 @@ export const SOURCES = [
   { brandId:'yuzuan', name:'ゆず庵', category:'shabu', priority:4, sources:[
     { type:'news_index', url:'https://www.shabu-yuzuan.jp/news/', primary:true },
     { type:'campaign_detail', url:'https://www.shabu-yuzuan.jp/news/7600/', campaignTitle:'冬期間限定メニュー', primary:false },
-    { type:'campaign_detail', url:'https://www.shabu-yuzuan.jp/news/7603/', campaignTitle:'本ずわいがに かにしゃぶ・有頭海老しゃぶ', primary:false }
+    { type:'campaign_detail', url:'https://www.shabu-yuzuan.jp/news/7603/', campaignTitle:'本ずわいがに かにしゃぶ・有頭海老しゃぶ', primary:false },
+    { type:'current_menu', url:'https://www.shabu-yuzuan.jp/campaign/sushispot/', campaignTitle:'ごほうび寿司 帆立握り', primary:false },
+    { type:'current_menu', url:'https://www.shabu-yuzuan.jp/campaign/boushinnen/', campaignTitle:'忘新年会食べ飲み放題プラン', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001549.000044964.html', campaignTitle:'冬期間限定メニュー', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001562.000044964.html', campaignTitle:'本ずわいがに かにしゃぶ・有頭海老しゃぶ', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001621.000044964.html', campaignTitle:'ごほうび寿司 帆立握り', primary:false },
+    { type:'campaign_detail', url:'https://prtimes.jp/main/html/rd/p/000001573.000044964.html', campaignTitle:'忘新年会食べ飲み放題プラン', primary:false }
   ]},
   { brandId:'washoku-sato', name:'和食さと', category:'shabu', priority:5, sources:[
     { type:'brand_news', url:'https://www.sato-res.com/blogs/news/tagged/campaign', primary:true },
