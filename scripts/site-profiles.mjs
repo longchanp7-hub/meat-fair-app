@@ -7,7 +7,7 @@ export const PROFILE = {
   'yakiniku-king':{scope:'main,article',head:'h1',paths:/^\/(?:news\/\d+\/?|menu_all\/season\/[^/]+\/?)$/},
   gyukaku:{scope:'#contents,main,article',head:'h1',paths:/^\/lp\/.+|^\/news\/news\.php$/},
   syabuyo:{scope:'.area-contents,main',head:'h1.mod-heading,h1',paths:/^\/syabuyo\/$|^\/syabuyo\/(?:menu\/fair[^/]*\/(?:index\.html)?|campaign\/(?:.*)?|gakusei\/index\.html)$/},
-  yuzuan:{scope:'main',head:'h1',paths:/^\/news\/\d+\/$/},
+  yuzuan:{scope:'main',head:'h1',paths:/^\/(?:news\/\d+|campaign\/(?:sushispot|boushinnen))\/$/},
   'washoku-sato':{scope:'article.news,article,main,.article-template',head:'h1,h2,h3',paths:/^\/news\/20\d{2}\/\d{2}\/\d+\.html$|^\/blogs\/news\/(?!tagged(?:\/|$))[^/?#]+\/?$/},
   amiyakitei:{scope:'main,.page_container_single',head:'h1.header-title,.page_container_single_title,h2',paths:/^\/atsugirifes(?:_no_coupon)?\/$|^\/topics\/\d+\/$/},
   'amiyakitei-plus':{scope:'main,.page_container_single',head:'h1.header-title,.page_container_single_title,h2',paths:/^\/topics\/\d+\/$/},
@@ -42,6 +42,8 @@ export function allowedDetail(brand,url){
   const u=new URL(url);
   if(!allowedSourceHost(brand,url)||/[.](pdf|jpg|png|webp|css|js)$/i.test(u.pathname))return false;
   if(pressHost(u.hostname)){
+    // The same operator issues releases for several brands; admit only its explicitly reviewed campaign URLs per brand.
+    if(['yakiniku-king','yuzuan'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000044964\.html\/?$/.test(u.pathname)&&brand.sources.some(s=>s.type==='campaign_detail'&&pressHost(new URL(s.url).hostname)&&canonicalPressUrl(s.url)===canonicalPressUrl(url));
     if(['amiyakitei','amiyakitei-plus'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000130952\.html\/?$/.test(u.pathname);
     if(['onyasai','gyukaku'].includes(brand.brandId))return /^\/main\/html\/rd\/p\/\d+\.000018604\.html\/?$/.test(u.pathname);
     if(brand.brandId==='syabuyo')return /^\/main\/html\/rd\/p\/\d+\.000017486\.html\/?$/.test(u.pathname);
@@ -56,7 +58,13 @@ export function extractPage(brand,html,url,anchor=''){
   let scope=one(doc,profile.scope||'main,article')||one(doc,'body')||doc;
   // Never include the Sakai sidebar / neighboring posts or the Sato logo article.
   let body=brand.brandId==='nikusho-sakai'?(one(doc,'.p-entry__body')||scope):scope;
-  if(brand.brandId==='jukusei-ichiban'){scope=one(scope,'dl')||scope;body=scope;}
+  if(brand.brandId==='jukusei-ichiban'){
+    const wrappers=all(doc,'.menuFair_wrap');
+    const listings=wrappers.length?wrappers.flatMap(n=>all(n,'dl')):all(scope,'dl');
+    // A new advance notice can appear before the already-running fair. Prefer a current food fair, not the first notice.
+    scope=listings.find(n=>{const label=text(one(n,'h3,h2'));return FOOD_TITLE.test(label)&&/開催中|販売中|提供中/.test(label)&&!ENDED.test(label);})||listings[0]||scope;
+    body=scope;
+  }
   const heading=one(scope,profile.head||'h1');
   const possibilities=[text(heading),meta(doc,'og:title'),text(one(doc,'title')),anchor];
   let title=possibilities.find(t=>t&&FOOD_TITLE.test(t)&&!/^メニュー|^お知らせ|^【公式】/.test(t))||anchor||possibilities.find(Boolean)||'';
