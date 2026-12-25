@@ -713,6 +713,270 @@
       "contentHash": "5593fbc1376ecf9886722dc18d5f3114e97774b544cbeee5dc619dfbb4eaa753",
       "semanticGuard": true,
       "allowBodyDateEvidence": true
+    },
+    {
+      "brandId": "yakiniku-king",
+      "officialUrl": "https://www.yakiniku-king.jp/menu_all/season/2611_hokkaidofair/",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "北海道フェア"
+      ],
+      "fields": {
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [
+          "ラム",
+          "かに"
+        ],
+        "targetCourses": [],
+        "conditions": [
+          "一部店舗では販売期間・内容・価格が異なる場合があります。"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": "https://www.yakiniku-king.jp/wp-content/themes/king_basic_2024/img/menu/season/2611_hokkaidofair/topfair.webp",
+        "title": "北海道フェア",
+        "startDate": "2026-12-09",
+        "endDate": "2027-02-16"
+      }
+    },
+    {
+      "brandId": "yakiniku-king",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001566.000044964.html",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "北海道フェア",
+        "2027年2月中旬"
+      ],
+      "fallbackFor": "https://www.yakiniku-king.jp/menu_all/season/2611_hokkaidofair/",
+      "canonicalEndEvidence": {
+        "sourceUrl": "https://www.yakiniku-king.jp/menu_all/season/2611_hokkaidofair/",
+        "date": "2027-02-16",
+        "text": "2027年2月中旬",
+        "checkedAt": "2026-12-25T01:39:00.000Z"
+      },
+      "fields": {
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [
+          "ラム",
+          "かに"
+        ],
+        "targetCourses": [],
+        "conditions": [
+          "一部店舗では販売期間・内容・価格が異なる場合があります。"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "北海道フェア",
+        "startDate": "2026-12-09",
+        "endDate": "2027-02-16"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://www.shabu-yuzuan.jp/campaign/sushispot/",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "ごほうび寿司",
+        "帆立握り",
+        "73万食限定"
+      ],
+      "requiresListing": true,
+      "fields": {
+        "price": 319,
+        "priceText": "単品 税込319円",
+        "limitedIngredients": [
+          "帆立"
+        ],
+        "targetCourses": [
+          "ゆず庵コース",
+          "贅沢コース"
+        ],
+        "conditions": [
+          "73万食限定・店舗ごとに販売数量が異なります",
+          "単品でも注文可能・一部店舗では価格が異なります"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": "https://www.shabu-yuzuan.jp/wp-content/uploads/2026/12/sushispot_hotate_1200x1200.jpg",
+        "title": "数量限定 ごほうび寿司 帆立握り",
+        "startDate": "2026-12-22",
+        "endDate": null,
+        "endDateText": "2027年1月中旬頃予定・なくなり次第終了"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001621.000044964.html",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "帆立握り",
+        "73万食限定",
+        "2027年1月中旬"
+      ],
+      "fallbackFor": "https://www.shabu-yuzuan.jp/campaign/sushispot/",
+      "maxFallbackAgeDays": 7,
+      "fields": {
+        "price": 319,
+        "priceText": "単品 税込319円",
+        "limitedIngredients": [
+          "帆立"
+        ],
+        "targetCourses": [
+          "ゆず庵コース",
+          "贅沢コース"
+        ],
+        "conditions": [
+          "73万食限定・店舗ごとに販売数量が異なります",
+          "単品でも注文可能・一部店舗では価格が異なります"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "数量限定 ごほうび寿司 帆立握り",
+        "startDate": "2026-12-22",
+        "endDate": null,
+        "endDateText": "2027年1月中旬頃予定・なくなり次第終了"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://www.shabu-yuzuan.jp/campaign/boushinnen/",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "忘新年会",
+        "全ドリンク飲み放題"
+      ],
+      "fields": {
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [],
+        "targetCourses": [],
+        "conditions": [
+          "前日までの予約限定",
+          "店舗によって価格が異なります"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "忘新年会食べ飲み放題プラン",
+        "startDate": "2026-11-10",
+        "endDate": "2027-02-15"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001573.000044964.html",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "忘新年会食べ飲み放題プラン"
+      ],
+      "fallbackFor": "https://www.shabu-yuzuan.jp/campaign/boushinnen/",
+      "fields": {
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [],
+        "targetCourses": [],
+        "conditions": [
+          "前日までの予約限定",
+          "店舗によって価格が異なります"
+        ],
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "忘新年会食べ飲み放題プラン",
+        "startDate": "2026-11-10",
+        "endDate": "2027-02-15"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001549.000044964.html",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "冬期間限定",
+        "2027年2月中旬"
+      ],
+      "fallbackFor": "https://www.shabu-yuzuan.jp/news/7600/",
+      "maxFallbackAgeDays": 7,
+      "fields": {
+        "price": null,
+        "priceText": null,
+        "limitedIngredients": [
+          "寒ぶり",
+          "水炊き"
+        ],
+        "targetCourses": [],
+        "conditions": [
+          "11月10日販売開始",
+          "商品・価格と対象コースは公式メニューで確認"
+        ],
+        "allYouCanEat": false,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "冬の期間限定メニュー（水炊きだし・寒ぶりなど）",
+        "startDate": "2026-11-10",
+        "endDate": null,
+        "endDateText": "2027年2月中旬まで"
+      }
+    },
+    {
+      "brandId": "yuzuan",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001562.000044964.html",
+      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "semanticGuard": true,
+      "allowBodyDateEvidence": true,
+      "semanticTerms": [
+        "本ずわいがに",
+        "かにしゃぶ",
+        "2027年1月中旬"
+      ],
+      "fallbackFor": "https://www.shabu-yuzuan.jp/news/7603/",
+      "maxFallbackAgeDays": 7,
+      "fields": {
+        "price": null,
+        "priceText": "海老・かにしゃぶセット8本 税込2,200円",
+        "limitedIngredients": [
+          "本ずわいがに",
+          "有頭海老"
+        ],
+        "targetCourses": [],
+        "conditions": [
+          "11月10日販売開始",
+          "食べ放題には含まれません"
+        ],
+        "allYouCanEat": false,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": null,
+        "title": "本ずわいがに かにしゃぶ・有頭海老しゃぶ",
+        "startDate": "2026-11-10",
+        "endDate": null,
+        "endDateText": "2027年1月中旬まで（なくなり次第終了）"
+      }
     }
   ]
 }
