@@ -226,34 +226,37 @@
     {
       "brandId": "asakuma",
       "officialUrl": "https://www.asakuma.co.jp/29day.html",
-      "reviewedAt": "2026-09-27T00:43:00.000Z",
-      "semanticGuard": true,
-      "allowBodyDateEvidence": true,
-      "semanticTerms": [
-        "肉の日",
-        "50%増量"
-      ],
+      "reviewedAt": "2026-12-25T08:15:00.000Z",
+      "semanticGuard": false,
       "fields": {
         "title": "肉の日 お客様感謝デー《サラダバー付》",
-        "startDate": "2026-09-26",
-        "endDate": "2026-09-27",
+        "startDate": "2026-12-26",
+        "endDate": "2026-12-27",
         "price": null,
-        "priceText": "対象ステーキ50%増量",
+        "priceText": "対象ステーキ50%増量（サラダバー付店舗例：ランプ150g 税込2,420円）",
         "limitedIngredients": [
-          "サーロイン"
+          "サーロイン",
+          "テンダーロイン",
+          "ランプ"
         ],
         "targetCourses": [],
         "conditions": [
-          "9月26日・27日限定。ランチからディナーまで全時間帯で実施。",
-          "対象店舗限定。",
-          "サーロイン・テンダーロイン・ランプなど対象ステーキを50%増量。"
+          "12月26日・27日、ランチからディナーまで実施。対象店舗限定。",
+          "サーロイン・テンダーロイン・ランプの対象ステーキを50%増量（値引き率ではありません）。",
+          "サラダバー付店舗例：サーロイン150g 税込2,970円、ランプ150g 税込2,420円。サラダバー別料金・内容が異なる店舗あり。",
+          "蒲郡店は対象（サラダバー付）。当面予約不可。"
         ],
         "allYouCanEat": false,
         "campaignType": "fair",
-        "priority": "P2",
-        "imageUrl": null
+        "priority": "P1",
+        "imageUrl": "https://www.asakuma.co.jp/images/29_img36.jpg",
+        "targetStores": [
+          "asakuma-gamagori",
+          "asakuma-okazaki",
+          "asakuma-hamamatsu-inter"
+        ]
       },
-      "contentHash": "fd802b2e74fd5f60cc0aa2a0abcc048fce88cf1070b90e48dbbc6fdccb5fa573"
+      "contentHash": "908a27dcb884e9efdc5446cba80696a9f50765c43e0d2a8fa515c494f4cb2285"
     },
     {
       "brandId": "anrakutei",

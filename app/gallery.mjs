@@ -1,7 +1,7 @@
 import {planGallery} from './gallery-plan.mjs?v=20260915-sakai1';
 import {hasCurrentParent,pageOverview} from './gallery-semantics.mjs';
 import {fairAssetVisible} from './presentation.mjs?v=20260915-cleanup1';
-import {campaignStatus} from './status.mjs';
+import {campaignStatus,temporarilyPaused} from './status.mjs';
 const DAY=86400000;
 const MEDIA_ORDER={campaign:0,detail:1,menu:2};
 const html=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +24,7 @@ export function mediaCaption(value){
 }
 export function selectMedia(rows,brandId,data={},tab='active',now=new Date()){
   rows=rows.filter(c=>campaignStatus(c,now).state!=='ended');
-  const available=(Array.isArray(data?.assets)?data.assets:[]).filter(a=>a.brandId===brandId);
+  const available=(Array.isArray(data?.assets)?data.assets:[]).filter(a=>a.brandId===brandId&&!temporarilyPaused(a,now));
   const fresh=a=>{const age=+now-Date.parse(a.checkedAt);return age>=0&&age<=2*DAY;};
   const selected=[],seen=new Set();
   const push=a=>{const u=url(a.imageUrl),href=url(a.officialUrl);if(!u||!href||seen.has(u))return;seen.add(u);selected.push({...a,imageUrl:u,officialUrl:href});};

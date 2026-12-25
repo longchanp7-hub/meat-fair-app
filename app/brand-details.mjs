@@ -1,3 +1,4 @@
+import {temporarilyPaused} from './status.mjs';
 const DAY=86400000;
 const PREMIUM=/黒毛和牛|霜降り|和牛|牛タン|厚切り|骨付き|国産牛|上カルビ|特選|プレミアム|大海老|大ホタテ|蟹|かに|カニ/;
 const LOW_VALUE=/だし|たれ|薬味|サラダ|スープ|ごはん|ライス|デザート|ドリンク|ソフトクリーム/;
@@ -30,7 +31,7 @@ function offerScore(row,kind){
 }
 
 export function activeOffers(data,brandId,kind,now=new Date()){
-  const rows=(Array.isArray(data?.offers)?data.offers:[]).filter(x=>x.brandId===brandId&&x.kind===kind).filter(x=>{
+  const rows=(Array.isArray(data?.offers)?data.offers:[]).filter(x=>x.brandId===brandId&&x.kind===kind&&!temporarilyPaused(x,now)).filter(x=>{
     const t=Date.parse(x.checkedAt||'');
     return Number.isFinite(t)&&+now-t>=0&&+now-t<=2*DAY&&usefulOffer(x,kind);
   });
@@ -62,7 +63,7 @@ function currentAsset(asset,rows,now){
 export function selectHighlights(mediaData,brandId,rows,now=new Date(),limit=2){
   const seen=new Set();
   return (Array.isArray(mediaData?.assets)?mediaData.assets:[])
-    .filter(a=>a.brandId===brandId&&['detail','menu'].includes(a.kind)&&currentAsset(a,rows,now)&&PREMIUM.test(a.title||'')&&!LOW_VALUE.test(a.title||'')&&!HIGHLIGHT_NOISE.test(a.title||''))
+    .filter(a=>a.brandId===brandId&&!temporarilyPaused(a,now)&&['detail','menu'].includes(a.kind)&&currentAsset(a,rows,now)&&PREMIUM.test(a.title||'')&&!LOW_VALUE.test(a.title||'')&&!HIGHLIGHT_NOISE.test(a.title||''))
     .map(a=>{
       let score=a.kind==='menu'?40:20;
       if(/黒毛和牛|霜降り|牛タン|骨付き|厚切り/.test(a.title||''))score+=20;

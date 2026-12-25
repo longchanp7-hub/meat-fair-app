@@ -1,5 +1,5 @@
 import {reviewedCatalogFallbacks} from './catalog-reviewed-bridge.mjs?v=20260915-sakai2';
-import {campaignStatus} from './status.mjs';
+import {campaignStatus,temporarilyPaused,asakumaHolidayNotice} from './status.mjs';
 import {selectMedia} from './gallery.mjs?v=20260915-sakai1';
 import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20261222-roan-ui1';
 const TTL=48*60*60*1000;
@@ -10,6 +10,7 @@ const priceOf=e=>knownPrice(e)?e.price.amount:Infinity;
 const norm=v=>String(v||'').normalize('NFKC').replace(/\s+/g,' ').trim();
 
 export function catalogEntryCurrent(e,fairs,now=new Date(),generationMatches=true){
+  if(temporarilyPaused(e,now))return false;
   const age=+now-Date.parse(e.checkedAt);
   if(!Number.isFinite(age)||age<0||age>TTL||!safe(e.sourceUrl)||!safe(e.officialUrl))return false;
   if(!e.campaignId)return true;
@@ -143,11 +144,12 @@ function renderSection(brand,entries,kind,shownImages){
 }
 export function renderCatalog(brand,data,fairs,media,now=new Date(),offersData=null){
   const current=selectCatalog(data,brand.id,fairs,now);
-  const fallback=reviewedCatalogFallbacks(offersData,brand.id,current,now).filter(e=>catalogEntryVisible(brand.id,e));
+  const fallback=reviewedCatalogFallbacks(offersData,brand.id,current,now).filter(e=>catalogEntryVisible(brand.id,e)&&!temporarilyPaused(e,now));
   const entries=reviewedLayoutEntries(brand.id,current,fallback);
   const currentFairs=(fairs.campaigns||[]).filter(c=>c.brandId===brand.id&&['P1','P2'].includes(c.priority)&&campaignStatus(c,now).state==='active');
   const shownImages=new Set(selectMedia(currentFairs,brand.id,media,'active',now).map(e=>e.imageUrl));
   const sections=[renderSection(brand,entries,'course',shownImages),renderSection(brand,entries,'drink',shownImages)];
   const hasPrices=entries.some(knownPrice);
-  return `<div class="brand-catalog" data-catalog-brand="${esc(brand.id)}">${sections.join('')}<p class="catalog-note">${hasPrices?'税込料金が確認できたものを優先し、同条件内は安い順です。':''}通常メニューと期間限定フェアは分けて表示しています。</p></div>`;
+  const holiday=asakumaHolidayNotice(brand.id,now)?'<p class="catalog-note">12/26〜1/4は通常のおすすめ平日ランチ、学生ハンバーグフェア、ハウスステーキ、石焼き牛まぶし休止。<a href="https://www.asakuma.co.jp/ir/20261217.html" target="_blank" rel="noopener noreferrer">公式年末年始案内 ↗</a></p>':'';
+  return `<div class="brand-catalog" data-catalog-brand="${esc(brand.id)}">${holiday}${sections.join('')}<p class="catalog-note">${hasPrices?'税込料金が確認できたものを優先し、同条件内は安い順です。':''}通常メニューと期間限定フェアは分けて表示しています。</p></div>`;
 }

@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261222-wagyu1';
+const CACHE='meat-fair-shell-v20261225-asakuma-holiday1';
 
 const SHELL=[
   './',

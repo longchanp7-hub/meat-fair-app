@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-15T05:48:08.637Z",
+  "updatedAt": "2026-12-25T08:17:00.000Z",
   "areas": [
     "toyohashi",
     "toyokawa",
@@ -360,6 +360,15 @@
       "area": "toyokawa",
       "city": "豊川",
       "officialUrl": "https://staminataro.jp/shop-list/",
+      "campaignOverrides": []
+    },
+    {
+      "id": "asakuma-gamagori",
+      "brandId": "asakuma",
+      "name": "ステーキのあさくま 蒲郡店",
+      "area": "gamagori",
+      "city": "蒲郡",
+      "officialUrl": "https://www.asakuma.co.jp/shoplist/gamagori.html",
       "campaignOverrides": []
     },
     {
