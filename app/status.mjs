@@ -9,8 +9,30 @@ export function asakumaHolidayNotice(brandId,now=new Date()){
   const today=jstDate(now);
   return brandId==='asakuma'&&today>='2026-12-25'&&today<=ASAKUMA_HOLD_END;
 }
+// Official しゃぶ葉 menu and year-end notice (2026–27):
+// https://www.skylark.co.jp/ja/syabuyo/menu/index.html
+// https://www.skylark.co.jp/syabuyo/index.html?position=36
+// The two holds differ. Match the offer's own title, not the whole banquet
+// page or its evidence text, which can also describe unaffected courses.
+const SYABUYO_BANQUET_START='2026-12-28', SYABUYO_BANQUET_END='2027-01-04';
+const SYABUYO_LUNCH_START='2026-12-29', SYABUYO_LUNCH_END='2027-01-03';
+export function syabuyoHolidayNotice(brandId,now=new Date()){
+  const today=jstDate(now);
+  return brandId==='syabuyo'&&today>='2026-12-26'&&today<=SYABUYO_BANQUET_END;
+}
+function syabuyoPaused(row,today){
+  if(![row.officialUrl,row.sourceUrl].some(value=>{
+    try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='www.skylark.co.jp'&&/^\/(?:ja\/)?syabuyo(?:\/|$)/.test(u.pathname);}catch{return false;}
+  }))return false;
+  const title=String(row.title||'').normalize('NFKC').replace(/\s+/g,'');
+  if(/しゃぶしゃぶ寿司コース/.test(title))return false;
+  if(/宴会コース|学生(?:限定)?食べ放題/.test(title))return today>=SYABUYO_BANQUET_START&&today<=SYABUYO_BANQUET_END;
+  if(/豚肉2皿.*ランチ|2皿限定ランチ/.test(title))return today>=SYABUYO_LUNCH_START&&today<=SYABUYO_LUNCH_END;
+  return false;
+}
 export function temporarilyPaused(row,now=new Date()){
   const today=jstDate(now);
+  if(row?.brandId==='syabuyo')return syabuyoPaused(row,today);
   if(row?.brandId!=='asakuma'||today<ASAKUMA_HOLD_START||today>ASAKUMA_HOLD_END)return false;
   return [row.officialUrl,row.sourceUrl].some(value=>{
     try{const u=new URL(value);return u.hostname==='www.asakuma.co.jp'&&/^\/(?:fair_gakusei-hamburg\.html|fair_house-steak\.html|menu_gyumabushi\.html|menu_recommended-lunch-menu(?:_without-sb)?\.html|menu\/lunchmenu-[^/]+\.html)$/.test(u.pathname);}catch{return false;}
