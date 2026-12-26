@@ -1,10 +1,10 @@
 import {enablePhotoViewer} from './photo-viewer.mjs?v=20261222-detail1';
-import {compareCardData,renderCompareCard} from './compare.mjs?v=20261222-roan-ui1';
+import {compareCardData,renderCompareCard} from './compare.mjs?v=20261226-syabuyo-holiday1';
 import {selectPromotions,selectFairRows} from './brand-details.mjs?v=20260915-sakai1';
 import {renderGallery,enhanceGalleries} from './gallery.mjs?v=20260915-sakai1';
-import {renderCatalog} from './catalog.mjs?v=20261222-roan-ui1';
+import {renderCatalog} from './catalog.mjs?v=20261226-syabuyo-holiday1';
 import {visibleBrand} from './presentation.mjs?v=20261222-roan-ui1';
-import {campaignStatus} from './status.mjs';
+import {campaignStatus,jstDate} from './status.mjs';
 const AREA_ORDER=['toyohashi','toyokawa','gamagori','okazaki','hamamatsu'];
 const AREA_LABEL={toyohashi:'豊橋',toyokawa:'豊川',gamagori:'蒲郡',okazaki:'岡崎',hamamatsu:'浜松'};
 const CAT_LABEL={yakiniku:'焼肉',shabu:'しゃぶしゃぶ',buffet:'ビュッフェ',steak:'ステーキ'};
@@ -108,7 +108,7 @@ try{
 }catch(e){document.querySelector('#campaign-list').textContent='データを読み込めませんでした。通信状況を確認して再読み込みしてください。';document.body.dataset.ready='error';console.error(e);}
 function startAutomaticRefresh(){
  let busy=false,lastCheck=Date.now();
- const signature=()=>JSON.stringify([fairsData.updatedAt,mediaData?.updatedAt,catalogData?.updatedAt,offersData?.updatedAt,(offersData?.offers||[]).map(o=>Date.now()-Date.parse(o.checkedAt)<=172800000),(catalogData?.entries||[]).map(e=>Date.now()-Date.parse(e.checkedAt)<=172800000),fairsData.campaigns.map(getState),(Array.isArray(mediaData?.assets)?mediaData.assets:[]).map(a=>Date.now()-Date.parse(a.checkedAt)<=172800000)]);
+ const signature=()=>JSON.stringify([jstDate(),fairsData.updatedAt,mediaData?.updatedAt,catalogData?.updatedAt,offersData?.updatedAt,(offersData?.offers||[]).map(o=>Date.now()-Date.parse(o.checkedAt)<=172800000),(catalogData?.entries||[]).map(e=>Date.now()-Date.parse(e.checkedAt)<=172800000),fairsData.campaigns.map(getState),(Array.isArray(mediaData?.assets)?mediaData.assets:[]).map(a=>Date.now()-Date.parse(a.checkedAt)<=172800000)]);
  let rendered=signature();
  const update=async()=>{
   if(document.hidden||busy||Date.now()-lastCheck<60000)return;
