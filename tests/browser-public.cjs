@@ -187,6 +187,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
     });
     await lifecyclePage.close();
     reports.push({refreshLifecycle});console.log('Foreground data lifecycle passed:',JSON.stringify(refreshLifecycle));
+    const syabuyoHoliday=await require('./syabuyo-holiday-browser.cjs')({browser,base});reports.push({syabuyoHoliday});console.log('Syabuyo holiday boundaries (synthetic clock and data):',JSON.stringify(syabuyoHoliday));
     const manifest=await page.evaluate(async()=>await(await fetch(document.querySelector('link[rel="manifest"]').href)).json());
     assert.equal(manifest.id,'/meat-fair-app/');assert.equal(manifest.start_url,manifest.id);assert.equal(manifest.scope,manifest.id);assert.equal(manifest.display,'standalone');
     const scope=await page.evaluate(async()=>(await navigator.serviceWorker.ready).scope);assert.equal(new URL(scope).pathname,'/meat-fair-app/');
