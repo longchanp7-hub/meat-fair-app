@@ -1,4 +1,4 @@
-import {selectCatalog} from './catalog.mjs?v=20261222-roan-ui1';
+import {selectCatalog} from './catalog.mjs?v=20261226-syabuyo-holiday1';
 import {selectFairRows,selectHighlights} from './brand-details.mjs?v=20260915-sakai1';
 import {isSupplementaryPhoto,mediaCaption,selectMedia} from './gallery.mjs?v=20260915-sakai1';
 import {campaignStatus} from './status.mjs';
