@@ -1,5 +1,5 @@
 import {reviewedCatalogFallbacks} from './catalog-reviewed-bridge.mjs?v=20260915-sakai2';
-import {campaignStatus,temporarilyPaused,asakumaHolidayNotice} from './status.mjs';
+import {campaignStatus,temporarilyPaused,asakumaHolidayNotice,syabuyoHolidayNotice} from './status.mjs';
 import {selectMedia} from './gallery.mjs?v=20260915-sakai1';
 import {presentationFor,catalogEntryVisible} from './presentation.mjs?v=20261222-roan-ui1';
 const TTL=48*60*60*1000;
@@ -150,6 +150,6 @@ export function renderCatalog(brand,data,fairs,media,now=new Date(),offersData=n
   const shownImages=new Set(selectMedia(currentFairs,brand.id,media,'active',now).map(e=>e.imageUrl));
   const sections=[renderSection(brand,entries,'course',shownImages),renderSection(brand,entries,'drink',shownImages)];
   const hasPrices=entries.some(knownPrice);
-  const holiday=asakumaHolidayNotice(brand.id,now)?'<p class="catalog-note">12/26〜1/4は通常のおすすめ平日ランチ、学生ハンバーグフェア、ハウスステーキ、石焼き牛まぶし休止。<a href="https://www.asakuma.co.jp/ir/20261217.html" target="_blank" rel="noopener noreferrer">公式年末年始案内 ↗</a></p>':'';
+  const holiday=asakumaHolidayNotice(brand.id,now)?'<p class="catalog-note">12/26〜1/4は通常のおすすめ平日ランチ、学生ハンバーグフェア、ハウスステーキ、石焼き牛まぶし休止。<a href="https://www.asakuma.co.jp/ir/20261217.html" target="_blank" rel="noopener noreferrer">公式年末年始案内 ↗</a></p>':syabuyoHolidayNotice(brand.id,now)?'<p class="catalog-note">年末年始の休止期間：12/28〜1/4は宴会コース・学生限定食べ放題、12/29〜1/3は豚肉2皿ランチ（60分）。12/29〜1/3は祝日の料金・営業内容。<a href="https://www.skylark.co.jp/ja/syabuyo/menu/index.html" target="_blank" rel="noopener noreferrer">公式年末年始案内 ↗</a></p>':'';
   return `<div class="brand-catalog" data-catalog-brand="${esc(brand.id)}">${holiday}${sections.join('')}<p class="catalog-note">${hasPrices?'税込料金が確認できたものを優先し、同条件内は安い順です。':''}通常メニューと期間限定フェアは分けて表示しています。</p></div>`;
 }
