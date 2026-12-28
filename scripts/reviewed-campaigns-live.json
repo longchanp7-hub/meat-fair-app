@@ -136,6 +136,47 @@
       }
     },
     {
+      "brandId": "amiyakitei",
+      "officialUrl": "https://prtimes.com/main/html/rd/p/000000419.000130952.html",
+      "reviewedAt": "2026-12-28T12:24:00.000Z",
+      "contentHash": "83bd5e7361c7311eb63e5cdda422d2992ca4789fb44e63747666599dfb115943",
+      "semanticGuard": true,
+      "semanticTerms": [
+        "松阪牛ロースが主役の豪華6種盛",
+        "税込3,828円",
+        "3～4人前",
+        "合計24切れ",
+        "販売店舗：あみやき亭中部地区店舗",
+        "数量限定"
+      ],
+      "fields": {
+        "title": "年末年始限定 松阪牛ロースが主役の豪華6種盛",
+        "startDate": "2026-12-28",
+        "endDate": "2027-01-04",
+        "allYouCanEat": false,
+        "campaignType": "fair",
+        "priority": "P1",
+        "regionScope": "regional",
+        "price": 3828,
+        "priceText": "1皿（3～4人前）税込3,828円",
+        "limitedIngredients": [
+          "松阪牛ロース",
+          "牛上塩タン",
+          "特選カルビ",
+          "牛ハラミ",
+          "とろカルビ",
+          "鶏せせり"
+        ],
+        "targetCourses": [],
+        "conditions": [
+          "あみやき亭の中部地区店舗（Plusとは別）",
+          "6種類・合計24切れ、焼き野菜付き",
+          "数量限定・品切れの場合あり"
+        ],
+        "imageUrl": "https://prcdn.freetls.fastly.net/release_image/130952/419/130952-419-9d7098d767929954388c70a57f819d06-1000x533.jpg"
+      }
+    },
+    {
       "brandId": "yakiniku-king",
       "officialUrl": "https://www.yakiniku-king.jp/menu_all/season/2609_koreanfair/",
       "reviewedAt": "2026-09-17T01:19:00.000Z",
