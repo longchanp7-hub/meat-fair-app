@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20261226-syabuyo-holiday1';
+const CACHE='meat-fair-shell-v20270101-hours1';
 
 const SHELL=[
   './',
@@ -9,7 +9,7 @@ const SHELL=[
   './styles.css',
   './compare.css',
   './compare.mjs',
-  './app.js?v=20261226-syabuyo-holiday1',
+  './app.js?v=20270101-hours1',
   './compare.css?v=20261222-compare2',
   './compare.mjs?v=20261226-syabuyo-holiday1',
   './details.css',

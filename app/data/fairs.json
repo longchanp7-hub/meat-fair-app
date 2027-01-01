@@ -25,7 +25,10 @@
       "price": null,
       "priceText": null,
       "allYouCanEat": true,
-      "targetCourses": [],
+      "targetCourses": [
+        "きんぐコース",
+        "プレミアムコース"
+      ],
       "targetStores": [],
       "targetAreas": [],
       "regionScope": "unknown",
@@ -35,6 +38,8 @@
       ],
       "weekdayCondition": null,
       "conditions": [
+        "単品でも注文できます。58品コースの食べ放題は対象外です。",
+        "豊橋の曙店を含む先行販売13店舗は2027年1月中旬までの予定です。",
         "一部店舗では販売期間・内容・価格が異なる場合があります。"
       ],
       "imageUrl": "https://prcdn.freetls.fastly.net/release_image/44964/1566/44964-1566-4330d937b623af4929ea92792ab12bd0-1910x1000.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
