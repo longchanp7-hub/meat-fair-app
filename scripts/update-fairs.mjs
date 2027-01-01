@@ -9,6 +9,7 @@ import {parseHtml,text,httpUrl,all} from './html-document.mjs';
 import {extractPage,discoverLinks,allowedDetail,allowedSourceHost,canonicalPressUrl,datesFor,selectImage,dedupCampaigns,FOOD_TITLE,NON_FOOD,ENDED} from './site-profiles.mjs';
 import {excludedCampaign} from './campaign-aliases.mjs';
 import {withFetchRetries} from './retry-fetch.mjs';
+import {serviceNoticesFor} from '../app/status.mjs';
 
 const OUT=new URL('../app/data/fairs.json',import.meta.url);
 const AUDIT=new URL('../app/data/candidates.json',import.meta.url);
@@ -164,6 +165,7 @@ const results=[];
 for(let i=0;i<SOURCES.length;i+=3)results.push(...await Promise.all(SOURCES.slice(i,i+3).map(processBrand)));
 const production=dedupCampaigns(results.flatMap(r=>r.rows)).filter(live);
 const next={...current,schemaVersion:2,updatedAt:stamp,timezone:'Asia/Tokyo',sourceHealth:results.map(r=>r.health),campaigns:production};
+next.serviceNotices=serviceNoticesFor(liveCatalog.serviceNotices,today).filter(n=>TARGET_BRANDS.has(n.brandId));
 const gate=validateDataset(next);if(gate.length)throw Error('Quality gate: '+gate.join(', '));
 if(next.sourceHealth.length!==SOURCES.length)throw Error('Incomplete source coverage');
 const sourceSuccess=next.sourceHealth.filter(h=>h.sourceOk).length;

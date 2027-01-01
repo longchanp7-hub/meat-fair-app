@@ -40,12 +40,17 @@ export function compareCardData(brandId,rows,{fairs,media,catalog,health,tab,now
  }
  return {kind:'empty',title:note,image:''};
 }
-export function renderCompareCard(brand,card,{selected=false,period=''}={}){
+export function renderCompareCard(brand,card,{selected=false,period='',service=''}={}){
+ if(service){
+  card={...card,status:'営業変更',pickup:'',price:''};
+  period='';
+ }
  const chip=(label,cls='')=>label?`<span class="compare-badge ${cls}">${esc(label)}</span>`:'';
  return `<button type="button" class="brand compare-card${selected?' selected':''}" data-brand="${esc(brand.id)}" data-compare-kind="${card.kind}"${card.id?` data-compare-campaign="${esc(card.id)}"`:''} aria-pressed="${selected}">
  <span class="compare-photo"><span class="compare-photo-empty"${card.image?' hidden':''}>${card.image?'画像なし':'写真なし'}</span>${card.image?`<img src="${esc(card.image)}" alt="" loading="lazy" decoding="async" width="74" height="80" referrerpolicy="no-referrer">`:''}</span>
  <span class="compare-copy"><span class="compare-top"><b>${esc(brand.name)}</b>${chip(card.status,card.ending?'ending':'')}${chip(card.new?'新着':'')}${card.kind==='fair'&&card.status==='開催中'&&!card.new?'<span class="featured-mark" aria-hidden="true">注目フェア</span>':''}</span>
  <span class="compare-title" title="${esc(card.title)}">${esc(card.title)}</span>${card.pickup?`<span class="compare-pickup" title="${esc(card.pickup)}"><small>目玉</small> ${esc(card.pickup)}</span>`:''}
+ ${service?`<strong class="compare-price" data-service-today>本日、${esc(service)}</strong>`:''}
  ${card.price?`<strong class="compare-price">${esc(card.price)}</strong>`:''}
  ${card.lunch?`<span class="compare-meta">${esc(card.lunch)}</span>`:''}
  ${period||card.note||card.review||card.more?`<span class="compare-meta">${esc([period||card.note,card.review,card.more?`ほか${card.more}件`:''].filter(Boolean).join(' ・ '))}</span>`:''}</span></button>`;

@@ -2,6 +2,17 @@ const DAY=86400000;
 export function jstDate(now=new Date()){
   return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 }
+// Opening hours can change without ending a fair. Apply the same JST window
+// when publishing data and when a cached page is reopened on a later day.
+export function serviceNoticesFor(notices,day,brandId){
+  if(!Array.isArray(notices))return [];
+  return notices.filter(n=>(!brandId||n.brandId===brandId)&&n.showFrom<=day&&day<=n.endDate);
+}
+export function serviceInfo(fairs,brandId,now=new Date()){
+  const day=jstDate(now);
+  const notices=serviceNoticesFor(fairs.serviceNotices,day,brandId);
+  return {notices,today:notices.find(n=>n.startDate<=day)};
+}
 // Official announcement https://www.asakuma.co.jp/ir/20261217.html.
 // Keep the underlying reviewed records; a dated holiday hold is not a permanent end.
 const ASAKUMA_HOLD_START='2026-12-26', ASAKUMA_HOLD_END='2027-01-04';

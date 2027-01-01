@@ -15,7 +15,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
     });
     await new Promise(r=>server.listen(0,'127.0.0.1',r));base=`http://127.0.0.1:${server.address().port}/meat-fair-app/`;
   }else assert.ok(base.startsWith('https://longchanp7-hub.github.io/meat-fair-app/'));
-  const {campaignStatus}=await import(pathToFileURL(path.resolve('app/status.mjs')));
+  const {campaignStatus,serviceInfo}=await import(pathToFileURL(path.resolve('app/status.mjs')));
   const {selectMedia}=await import(pathToFileURL(path.resolve('app/gallery.mjs')));
   const fairs=JSON.parse(await fs.readFile('app/data/fairs.json','utf8'));
   const media=JSON.parse(await fs.readFile('app/data/gallery.json','utf8'));
@@ -42,6 +42,22 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
     await page.locator('body[data-ready="true"]').waitFor({timeout:30000});
     const received=await page.evaluate(async()=>await(await fetch('./data/fairs.json',{cache:'no-cache'})).json());
     assert.equal(received.updatedAt,fairs.updatedAt,'stale public data');
+    const roan=serviceInfo(fairs,'roan');
+    const guide=page.locator('#brand-roan .service-guide');
+    assert.equal(await guide.count(),roan.notices.length?1:0);
+    for(const notice of roan.notices){
+      const line=guide.locator('p').filter({hasText:notice.heading});
+      assert.ok((await line.innerText()).includes(notice.details));
+      assert.equal(await line.locator('a').getAttribute('href'),notice.officialUrl);
+    }
+    if(roan.today){
+      const tile=await page.locator('[data-brand="roan"]').innerText();
+      assert.ok(tile.includes(roan.today.summary));
+      assert.doesNotMatch(tile,/開催中/);
+      assert.ok((await page.locator('#brand-roan .brand-availability').innerText()).includes(roan.today.summary));
+      assert.doesNotMatch(await page.locator('#brand-roan').innerText(),/全9店舗で開催中/);
+      console.log('Roan live hours:',roan.today.summary,'/ displayed notices:',roan.notices.length);
+    }
     assert.equal(await page.locator('[data-brand="kushiya-monogatari"]').count(),0,'removed Kushiya remains in selector');
     assert.equal(await page.locator('#brand-grid .brand').count(),brands.length,'selector count differs from target brands');
     assert.ok(await page.locator('.featured-mark').count()>0,'notable fairs are not marked in selector');

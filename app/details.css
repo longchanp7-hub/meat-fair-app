@@ -9,3 +9,7 @@
 .photo-viewer-head h2{margin:0;overflow-wrap:anywhere}
 .photo-viewer-head button{min-height:40px;flex:none;padding-inline:9px}
 #photo-viewer a{display:inline-block;color:#873329;font-size:.82rem;padding:7px 0}
+.service-guide{margin:12px 14px;padding:10px 12px;border-left:3px solid #a83d2e;border-radius:4px 8px 8px 4px;background:#fff5ec;color:#442a20;font-size:.81rem;line-height:1.6;overflow-wrap:anywhere}
+.service-guide p{margin:0}
+.service-guide p+p{margin-top:7px;padding-top:7px;border-top:1px solid #ecd9cb}
+.service-guide a{color:#8b3023;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}

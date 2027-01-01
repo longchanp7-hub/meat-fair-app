@@ -1,5 +1,5 @@
 const CACHE_PREFIX='meat-fair-shell-v';
-const CACHE='meat-fair-shell-v20270101-hours1';
+const CACHE='meat-fair-shell-v20270101-roan2';
 
 const SHELL=[
   './',
@@ -9,11 +9,11 @@ const SHELL=[
   './styles.css',
   './compare.css',
   './compare.mjs',
-  './app.js?v=20270101-hours1',
+  './app.js?v=20270101-roan2',
   './compare.css?v=20261222-compare2',
-  './compare.mjs?v=20261226-syabuyo-holiday1',
+  './compare.mjs?v=20270101-roan2',
   './details.css',
-  './details.css?v=20261222-detail1',
+  './details.css?v=20270101-roan2',
   './photo-viewer.mjs',
   './photo-viewer.mjs?v=20261222-detail1',
   './catalog.css',
@@ -28,6 +28,7 @@ const SHELL=[
   './presentation.mjs',
   './presentation.mjs?v=20261222-roan-ui1',
   './status.mjs',
+  './status.mjs?v=20270101-roan2',
   './manifest.webmanifest?v=20261222-wagyu1',
   './icons/icon-192.png?v=20261222-wagyu1',
   './icons/icon-512.png?v=20261222-wagyu1',
