@@ -22,11 +22,21 @@ export function reviewSemanticallySupported(review,page,dates){
     && /開催中|販売中|提供中/.test(title)
     && !/終了|予告|予定/.test(title)
     && page.scopedImages?.includes(liveAsset);
+  // Shabuyo's menu artwork omits the launch date. Only accept a reviewed
+  // issuer date with the same specific menu image and a current listing.
+  const launch=review.launchEvidence;
+  if(launch){
+    if(review.brandId!=='syabuyo'||!review.requiresListing||!f.startDate||f.endDate||dates?.endDate)return false;
+    if(launch.date!==f.startDate||(dates?.startDate&&dates.startDate!==f.startDate))return false;
+    if(!f.imageUrl||launch.imageUrl!==f.imageUrl||!page.scopedImages?.includes(f.imageUrl))return false;
+    if(!/^https:\/\/prtimes\.com\/main\/html\/rd\/p\/\d+\.000017486\.html$/.test(launch.sourceUrl))return false;
+    if(/終了|予告|完売/.test(title)||/完売しました|完売いたしました|販売を終了|販売終了しました|フェアは終了/.test(body))return false;
+  }
   // The exact end date can be cross-verified on the primary page while the issuer's alternate release gives only an approximate period.
   // This narrowly scoped evidence is allowed only for an explicit fallback, and never overrules a contradictory parsed end date.
   const a=review.canonicalEndEvidence;
   const corroboratedEnd=!!(review.fallbackFor&&a?.sourceUrl===review.fallbackFor&&a.date===f.endDate&&a.text&&body.includes(norm(a.text))&&!dates?.endDate);
-  if((!liveStartEvidence&&!dateSupported(body,dates,f.startDate,'startDate',review.allowBodyDateEvidence))||(!corroboratedEnd&&!dateSupported(body,dates,f.endDate,'endDate',review.allowBodyDateEvidence)))return false;
+  if((!liveStartEvidence&&!launch&&!dateSupported(body,dates,f.startDate,'startDate',review.allowBodyDateEvidence))||(!corroboratedEnd&&!dateSupported(body,dates,f.endDate,'endDate',review.allowBodyDateEvidence)))return false;
   const explicitTerms=(review.semanticTerms||[]).map(norm).filter(x=>x.length>=2);
   const titleTokens=explicitTerms.length?explicitTerms:norm(f.title).split(/[「」『』【】（）()・,，。:：〜～-]+/).filter(x=>x.length>=3);
   if(explicitTerms.length){

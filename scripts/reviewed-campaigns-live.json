@@ -430,39 +430,101 @@
     },
     {
       "brandId": "syabuyo",
-      "officialUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_nov/",
-      "reviewedAt": "2026-11-25T00:33:00.000Z",
-      "contentHash": "d8a72754c2fb4eb9ecf13d5f205dd2005b3efda6ab822ba417e6297cabd094ca",
+      "officialUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_dec2/",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
+      "requiresListing": true,
       "semanticGuard": true,
-      "allowBodyDateEvidence": true,
+      "launchEvidence": {
+        "sourceUrl": "https://prtimes.com/main/html/rd/p/000000799.000017486.html",
+        "date": "2026-12-25",
+        "imageUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_dec2/images/ss_1218_pc_01.jpg"
+      },
       "semanticTerms": [
-        "ラムしゃぶ麻辣湯フェア"
+        "いわて牛肩ロース",
+        "数量限定",
+        "なくなり次第終了",
+        "4,399",
+        "5,059",
+        "4,619",
+        "5,279",
+        "220",
+        "330"
+      ],
+      "fields": {
+        "title": "数量限定 いわて牛肩ロース食べ放題",
+        "startDate": "2026-12-25",
+        "endDate": null,
+        "price": null,
+        "allYouCanEat": true,
+        "campaignType": "fair",
+        "priority": "P1",
+        "imageUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_dec2/images/ss_1218_pc_01.jpg",
+        "staleAfterDays": 7,
+        "endDateText": "なくなり次第終了",
+        "priceText": "平日ランチ4,399円・ディナー5,059円（税込、土日祝・1/3までは加算）",
+        "limitedIngredients": [
+          "いわて牛肩ロース",
+          "赤城山麓豚",
+          "牛みすじ"
+        ],
+        "targetCourses": [
+          "いわて牛肩ロース食べ放題コース",
+          "いわて牛肩ロース＆ラムしゃぶ食べ放題コース"
+        ],
+        "conditions": [
+          "ラムしゃぶ付きは平日ランチ4,619円、ディナー5,279円（税込）。16時からディナー料金です。",
+          "土日祝と12/29〜1/3は各料金に税込220円、都心価格の店舗では税込330円が加算されます。",
+          "数量限定で売り切れ次第終了。店舗によってメニューや価格、利用時間が異なります。"
+        ]
+      }
+    },
+    {
+      "brandId": "syabuyo",
+      "officialUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_nov/",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
+      "requiresListing": true,
+      "semanticGuard": true,
+      "launchEvidence": {
+        "sourceUrl": "https://prtimes.com/main/html/rd/p/000000732.000017486.html",
+        "date": "2026-11-19",
+        "imageUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_nov/images/ss_1109_pc_01.jpg"
+      },
+      "semanticTerms": [
+        "ラムしゃぶ麻辣湯フェア",
+        "麻辣湯だし",
+        "2,969",
+        "3,629"
       ],
       "fields": {
         "title": "ラムしゃぶ麻辣湯フェア",
         "startDate": "2026-11-19",
         "endDate": null,
         "price": null,
-        "priceText": null,
-        "limitedIngredients": [
-          "ラム",
-          "麻辣湯"
-        ],
-        "targetCourses": [],
-        "conditions": [
-          "11月19日開始",
-          "価格・提供時間・取扱商品は店舗および曜日で異なる場合があります"
-        ],
-        "allYouCanEat": false,
+        "allYouCanEat": true,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_nov/images/ss_1109_pc_01.jpg"
+        "imageUrl": "https://www.skylark.co.jp/syabuyo/menu/fair_nov/images/ss_1109_pc_01.jpg",
+        "staleAfterDays": 7,
+        "endDateText": "2027年1月中旬までの予定",
+        "priceText": "平日ランチ2,969円・ディナー3,629円（税込）",
+        "limitedIngredients": [
+          "ラム肉",
+          "麻辣湯だし"
+        ],
+        "targetCourses": [
+          "ラムしゃぶ食べ放題コース"
+        ],
+        "conditions": [
+          "ラムしゃぶコース以上では麻辣湯だしを追加料金なしで選べます。",
+          "12/29〜1/3は祝日料金です。価格・提供内容・時間制限は店舗により異なります。",
+          "販売期間は予定で、早期終了する場合があります。"
+        ]
       }
     },
     {
       "brandId": "yuzuan",
       "officialUrl": "https://www.shabu-yuzuan.jp/news/7600/",
-      "reviewedAt": "2026-11-25T00:33:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "contentHash": "c94c577456710d6772dddd7991fe9d72c6cb76915e911735f295d9a130f301db",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
@@ -481,19 +543,21 @@
         ],
         "targetCourses": [],
         "conditions": [
-          "11月10日販売開始",
-          "商品・価格と対象コースは公式メニューで確認"
+          "豊川店・浜松上島店など先行販売10店舗は2026年10月20日から2027年1月下旬までの予定です。",
+          "季節のゆず庵コース以上と単品で注文できます。品切れや店舗による価格差があります。"
         ],
         "allYouCanEat": false,
         "campaignType": "fair",
         "priority": "P1",
-        "imageUrl": null
-      }
+        "imageUrl": null,
+        "endDateText": "2027年2月中旬までの予定"
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/seasonal/"
     },
     {
       "brandId": "yuzuan",
       "officialUrl": "https://www.shabu-yuzuan.jp/news/7603/",
-      "reviewedAt": "2026-11-25T00:33:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
       "semanticTerms": [
@@ -520,7 +584,8 @@
         "campaignType": "fair",
         "priority": "P1",
         "imageUrl": "https://www.shabu-yuzuan.jp/wp-content/uploads/2026/11/kanishab01-2-2.jpg"
-      }
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/campaign/kaniebishabu/"
     },
     {
       "brandId": "amiyakitei",
@@ -869,7 +934,7 @@
     {
       "brandId": "yuzuan",
       "officialUrl": "https://www.shabu-yuzuan.jp/campaign/sushispot/",
-      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
       "semanticTerms": [
@@ -900,12 +965,13 @@
         "startDate": "2026-12-22",
         "endDate": null,
         "endDateText": "2027年1月中旬頃予定・なくなり次第終了"
-      }
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/campaign/sushispot/"
     },
     {
       "brandId": "yuzuan",
       "officialUrl": "https://prtimes.jp/main/html/rd/p/000001621.000044964.html",
-      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
       "semanticTerms": [
@@ -937,7 +1003,8 @@
         "startDate": "2026-12-22",
         "endDate": null,
         "endDateText": "2027年1月中旬頃予定・なくなり次第終了"
-      }
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/campaign/sushispot/"
     },
     {
       "brandId": "yuzuan",
@@ -998,7 +1065,7 @@
     {
       "brandId": "yuzuan",
       "officialUrl": "https://prtimes.jp/main/html/rd/p/000001549.000044964.html",
-      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
       "semanticTerms": [
@@ -1016,8 +1083,8 @@
         ],
         "targetCourses": [],
         "conditions": [
-          "11月10日販売開始",
-          "商品・価格と対象コースは公式メニューで確認"
+          "豊川店・浜松上島店など先行販売10店舗は2026年10月20日から2027年1月下旬までの予定です。",
+          "季節のゆず庵コース以上と単品で注文できます。品切れや店舗による価格差があります。"
         ],
         "allYouCanEat": false,
         "campaignType": "fair",
@@ -1026,13 +1093,14 @@
         "title": "冬の期間限定メニュー（水炊きだし・寒ぶりなど）",
         "startDate": "2026-11-10",
         "endDate": null,
-        "endDateText": "2027年2月中旬まで"
-      }
+        "endDateText": "2027年2月中旬までの予定"
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/seasonal/"
     },
     {
       "brandId": "yuzuan",
       "officialUrl": "https://prtimes.jp/main/html/rd/p/000001562.000044964.html",
-      "reviewedAt": "2026-12-25T01:39:00.000Z",
+      "reviewedAt": "2027-01-01T00:45:30.085Z",
       "semanticGuard": true,
       "allowBodyDateEvidence": true,
       "semanticTerms": [
@@ -1062,7 +1130,8 @@
         "startDate": "2026-11-10",
         "endDate": null,
         "endDateText": "2027年1月中旬まで（なくなり次第終了）"
-      }
+      },
+      "reviewedMenuUrl": "https://www.shabu-yuzuan.jp/campaign/kaniebishabu/"
     }
   ]
 }
