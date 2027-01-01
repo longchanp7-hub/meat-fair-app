@@ -69,7 +69,8 @@ test('the King issuer release only uses the primary-verified exact end with corr
   const {readFile}=await import('node:fs/promises');
   const {reviews}=JSON.parse(await readFile(new URL('../scripts/reviewed-campaigns-live.json',import.meta.url),'utf8'));
   const r=reviews.find(x=>x.officialUrl.includes('000001566.000044964'));
-  const page={title:'北海道フェア',bodyText:'販売期間：2026年12月9日〜2027年2月中旬まで。ラム・かにの食べ放題。'};
+  const page={title:'北海道フェア',bodyText:'販売期間：2026年12月9日〜2027年2月中旬まで。ラム・かにの食べ放題。きんぐコース・プレミアムコース・単品で注文可能。'};
+  assert.equal(reviewSemanticallySupported(r,{...page,bodyText:page.bodyText.replace('プレミアムコース','')},{startDate:'2026-12-09'}),false);
   assert.equal(reviewSemanticallySupported(r,page,{startDate:'2026-12-09',endDate:null}),true);
   assert.equal(reviewSemanticallySupported(r,page,{startDate:'2026-12-09',endDate:'2027-02-15'}),false);
   assert.equal(reviewSemanticallySupported(r,{...page,bodyText:page.bodyText.replace('2月中旬','1月下旬')},{startDate:'2026-12-09'}),false);
